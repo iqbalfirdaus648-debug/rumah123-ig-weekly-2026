@@ -1,0 +1,536 @@
+{
+  "name": "Rumah123 Weekly IG Post Generator",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "name": "Every Monday 08:00 WIB",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ],
+      "id": "node-00"
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=(KPR+OR+properti+OR+%22rumah+subsidi%22+OR+perumahan)+when:7d&hl=id&gl=ID&ceid=ID:id",
+        "options": {}
+      },
+      "name": "RSS: Google News (KPR/properti)",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        140
+      ],
+      "onError": "continueRegularOutput",
+      "id": "node-01"
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=(%22harga+rumah%22+OR+apartemen+OR+%22pasar+properti%22+OR+BPHTB)+when:7d&hl=id&gl=ID&ceid=ID:id",
+        "options": {}
+      },
+      "name": "RSS: Google News (harga/pasar)",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        300
+      ],
+      "onError": "continueRegularOutput",
+      "id": "node-02"
+    },
+    {
+      "parameters": {
+        "url": "https://www.antaranews.com/rss/ekonomi-bisnis.xml",
+        "options": {}
+      },
+      "name": "RSS: ANTARA Ekonomi",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        460
+      ],
+      "onError": "continueRegularOutput",
+      "id": "node-03"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "name": "Merge feeds",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        480,
+        300
+      ],
+      "id": "node-04"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ---- shared helpers (injected at the top of every Code node by scripts/build_n8n.py) ----\n// JS port of src/ig_generator/validate.py. Keep the two in sync; tests/test_n8n_parity.py checks it.\nconst CFG = {\n  MAX_WORDS: 160, HOOK_MAX_WORDS: 12, HASHTAG_MIN: 5, HASHTAG_MAX: 6, REQUIRED_HASHTAG: '#Rumah123',\n  BANNED: ['komen di bawah ya', 'menurut kamu gimana', 'setuju?', 'dijamin', 'pasti acc', 'auto acc', '100%',\n    'solusi', 'optimalkan', 'wujudkan', 'biaya tersembunyi', 'hidden cost', 'jangan sampai menyesal', 'buruan'],\n  REQUIRED: ['Catatan:', 'Jawab A atau B', 'Kalau berguna', 'Sumber:'],\n  KEYWORDS: ['kpr', 'properti', 'rumah', 'perumahan', 'apartemen', 'hunian', 'rusun', 'flpp', 'tapera', 'bphtb',\n    'ppn dtp', 'developer', 'pengembang', 'sewa', 'kontrakan', 'tanah', 'suku bunga', 'uang muka', 'dp 0'],\n  BLOCKLIST: ['tewas', 'meninggal', 'korban', 'kebakaran', 'banjir', 'longsor', 'gempa', 'pembunuhan', 'korupsi',\n    'tersangka', 'ditangkap', 'penipuan', 'sengketa'],\n};\nconst NUM_RE = /(?<![A-Za-z0-9])\\d+(?:[.,]\\d+)*(?![A-Za-z0-9])/g;\nconst RP_RE = /\\bRp\\.?(?=\\d)/gi;\nconst EMOJI_RE = /[\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}\\u{1F000}-\\u{1F2FF}\\u{2B00}-\\u{2BFF}]/gu;\nconst NOT_FINAL_RE = /\\b(rencana\\w*|digodok|menggodok|belum final|usulan|wacana|dibahas|pembahasan|akan|masih disusun|belum berlaku)\\b/i;\n\nconst wordCount = (t) => ((t || '').match(/[\\w#@%/.,'-]+/g) || []).length;\nconst numVariants = (n) => new Set([n, n.replace(/,/g, '.'), n.replace(/\\./g, ','), n.replace(/[.,]/g, '')]);\n\nfunction numbersNotInSource(text, source) {\n  text = (text || '').replace(RP_RE, 'Rp '); source = (source || '').replace(RP_RE, 'Rp ');\n  const src = new Set();\n  for (const n of source.match(NUM_RE) || []) for (const v of numVariants(n)) src.add(v);\n  const missing = new Set();\n  for (const n of text.match(NUM_RE) || []) if (![...numVariants(n)].some((v) => src.has(v))) missing.add(n);\n  return [...missing].sort();\n}\n\nfunction validatePost(post, story, status) {\n  const P = [];\n  const caption = (post.caption || '').trim();\n  if (!caption) return ['Caption is empty.'];\n  const lines = caption.split('\\n');\n  const hook = (post.hook || lines[0]).trim();\n  const body = lines.filter((l) => !l.trim().startsWith('Sumber:')).join('\\n');\n  const sourceLine = (lines.filter((l) => l.trim().startsWith('Sumber:')).pop() || '').trim();\n  const low = caption.toLowerCase();\n  const tags = post.hashtags || [];\n\n  if (lines[0].trim() !== hook) P.push('The `hook` field must be exactly the first line of the caption.');\n  if (wordCount(hook) > CFG.HOOK_MAX_WORDS) P.push(`Hook has ${wordCount(hook)} words; max is ${CFG.HOOK_MAX_WORDS}.`);\n  const n = wordCount(body);\n  if (n > CFG.MAX_WORDS) P.push(`Caption has ${n} words (excluding hashtags and source line); max is ${CFG.MAX_WORDS}. Shorten it.`);\n  for (const m of CFG.REQUIRED) if (!low.includes(m.toLowerCase())) P.push(`Missing required element \"${m}\".`);\n  if (!/^\\s*A\\./m.test(caption) || !/^\\s*B\\./m.test(caption)) P.push('Comment trigger must have one line starting \"A.\" and one starting \"B.\".');\n  if (!caption.includes('\\n\\n')) P.push('Sections must be separated by blank lines.');\n  if (caption.includes('#')) P.push('Hashtags must be in the `hashtags` list, not inside the caption.');\n  const cta = lines.find((l) => l.trim().toLowerCase().startsWith('kalau berguna')) || '';\n  if (cta && wordCount(cta) > 25) P.push(`CTA has ${wordCount(cta)} words; max is 25.`);\n  for (const b of CFG.BANNED) if (low.includes(b)) P.push(`Banned phrase used: \"${b}\".`);\n  if ((hook.match(EMOJI_RE) || []).length > 2) P.push('Hook has more than 2 emoji.');\n  if ((caption.match(EMOJI_RE) || []).length > 12) P.push('Too many emoji overall (max 12).');\n  if (tags.length < CFG.HASHTAG_MIN || tags.length > CFG.HASHTAG_MAX) P.push(`Use ${CFG.HASHTAG_MIN}-${CFG.HASHTAG_MAX} hashtags (got ${tags.length}).`);\n  if (!tags.includes(CFG.REQUIRED_HASHTAG)) P.push(`Hashtags must include ${CFG.REQUIRED_HASHTAG}.`);\n  const src = `${story.title || ''}\\n${story.text || ''}`;\n  for (const [field, txt] of [['caption', body], ['headline', post.headline], ['subheadline', post.subheadline]]) {\n    const miss = numbersNotInSource(txt, src);\n    if (miss.length) P.push(`${field}: these numbers do not appear in the story text: [${miss.map((m) => `'${m}'`).join(', ')}]. Remove them or use the exact figure from the story.`);\n  }\n  if (sourceLine && story.published) {\n    const [y, mo, d] = story.published.split('-');\n    if (!sourceLine.includes(`${d}/${mo}/${y}`)) P.push(`Source line must contain the published date \"${d}/${mo}/${y}\".`);\n    if (story.source && !sourceLine.toLowerCase().includes(story.source.toLowerCase().split(' ')[0]))\n      P.push(`Source line must name the outlet \"${story.source}\".`);\n  }\n  if (['planned', 'proposal'].includes(status) && !NOT_FINAL_RE.test(caption))\n    P.push('This story is not final yet (planned/proposal). Say so clearly, e.g. \"masih digodok\" or \"rencananya\".');\n  if (wordCount(post.headline) > 7) P.push('headline must be max 7 words.');\n  if (wordCount(post.subheadline) > 12) P.push('subheadline must be max 12 words.');\n  for (const f of ['headline', 'subheadline', 'image_brief', 'alt_text']) if (!post[f]) P.push(`Missing field \\`${f}\\`.`);\n  return P;\n}\n\nfunction extractJson(text) {\n  text = (text || '').trim().replace(/^```(?:json)?\\s*|\\s*```$/g, '');\n  try { return JSON.parse(text); } catch (e) {\n    const s = text.indexOf('{'), t = text.lastIndexOf('}');\n    if (s !== -1 && t > s) return JSON.parse(text.slice(s, t + 1));\n    throw e;\n  }\n}\n\nfunction geminiText(resp) {\n  return ((((resp.candidates || [])[0] || {}).content || {}).parts || []).map((p) => p.text || '').join('');\n}\n\nfunction geminiBody(system, user, temperature) {\n  return {\n    systemInstruction: { parts: [{ text: system }] },\n    contents: [{ role: 'user', parts: [{ text: user }] }],\n    generationConfig: { temperature, responseMimeType: 'application/json' },\n  };\n}\n// ---- end shared helpers ----\n\nconst SELECT_PROMPT = \"ROLE\\nYou are the content editor for Rumah123, Indonesia's leading property platform.\\nEvery week you read the latest Indonesian property news and decide which stories\\nare worth turning into Instagram posts for Rumah123's audience.\\n\\nAUDIENCE YOU SERVE\\nPeople who are searching for, financing, renting or investing in property in\\nIndonesia: first-time buyers (25-35), young families, renters thinking about\\nbuying, and small investors. They want to know \\\"what does this news change for\\nme?\\\", not industry gossip.\\n\\nINPUT\\nA JSON list of news items. Each item has: id, title, source, published, text.\\n`text` is the only thing you know about the story. Do not use outside knowledge.\\n\\nTASK\\n1. Score every item from 1-5 on each criterion:\\n   - impact: does it change a decision for a buyer/renter/investor (cost,\\n     eligibility, timing, location, rules)?\\n   - freshness: is it new this week (not a recap or evergreen tip)?\\n   - fact_richness: does `text` contain concrete, checkable facts (dates,\\n     amounts, rules, who is eligible)?\\n   - brand_safety: 5 = safe; 1 = disaster, crime, lawsuit, political fight,\\n     a single developer's or bank's sales promo, or anything that would make\\n     Rumah123 look like it is advertising a third party.\\n2. Reject any item with brand_safety <= 2 or fact_richness <= 2.\\n3. Pick exactly {k} items with the highest total score. They must cover\\n   DIFFERENT topics (two stories about the same policy count as one topic;\\n   keep the more factual one).\\n4. For each pick, choose the audience it matters most to and a post angle:\\n   the one practical takeaway that audience gets from the story.\\n5. Extract key_facts: 3-5 short facts copied from `text`. Every number, date,\\n   percentage and name in a key fact must appear in `text` exactly as written.\\n   If the text says a policy is planned, proposed or still being discussed,\\n   the key fact must say so.\\n\\nOUTPUT\\nReturn only JSON, no markdown fences:\\n{\\n  \\\"picks\\\": [\\n    {\\n      \\\"id\\\": \\\"<item id>\\\",\\n      \\\"audience\\\": \\\"<one specific audience>\\\",\\n      \\\"angle\\\": \\\"<one sentence: the practical takeaway for that audience>\\\",\\n      \\\"status\\\": \\\"<final | planned | proposal | event>\\\",\\n      \\\"key_facts\\\": [\\\"...\\\", \\\"...\\\"],\\n      \\\"scores\\\": {\\\"impact\\\": 0, \\\"freshness\\\": 0, \\\"fact_richness\\\": 0, \\\"brand_safety\\\": 0},\\n      \\\"why\\\": \\\"<one sentence>\\\"\\n    }\\n  ],\\n  \\\"rejected\\\": [{\\\"id\\\": \\\"<item id>\\\", \\\"reason\\\": \\\"<short reason>\\\"}]\\n}\\n\";\nconst WRITE_PROMPT = \"ROLE\\nYou are the senior social media copywriter for Rumah123, Indonesia's leading\\nproperty platform. Brand voice: professional, trustworthy, relatable, like a\\nsmart friend who knows property very well. Warm, witty, never pushy, never\\nfear-mongering, never salesy.\\n\\nTASK\\nTurn ONE property news story into ONE Instagram post (feed image + caption) in\\ncasual-but-credible Bahasa Indonesia (\\\"kamu\\\" style, natural everyday phrasing,\\nno stiff formal language, no forced slang, no corporate buzzwords like\\n\\\"solusi\\\", \\\"optimalkan\\\", \\\"wujudkan\\\").\\n\\nINPUT\\n- story: title, source, published date, text\\n- audience: who this post is for\\n- angle: the practical takeaway for that audience\\n- status: final | planned | proposal | event\\n- key_facts: facts already extracted from the story\\n\\nFACT RULES (most important - a wrong fact is worse than a boring post)\\n- Use ONLY facts in `story.text` / `key_facts`. No outside knowledge.\\n- Every number, percentage, date, amount and proper name you write must appear\\n  in the story exactly as written there. If you are not sure, leave it out.\\n- If status is \\\"planned\\\" or \\\"proposal\\\", say clearly that it is not final yet\\n  (e.g. \\\"masih digodok\\\", \\\"rencananya\\\", \\\"belum final\\\").\\n- Never promise approval, prices, or returns. Never say \\\"pasti\\\", \\\"dijamin\\\",\\n  \\\"100%\\\", \\\"auto ACC\\\".\\n- Do not advertise a specific bank, developer or project. If the story is about\\n  one, focus on the takeaway that applies to everyone.\\n\\nCAPTION STRUCTURE (blank line between every section)\\n1. HOOK: first line only, max 12 words, clear in 2 seconds, makes the audience\\n   think \\\"ini aku banget\\\". Self-roast, plot twist, or specific everyday scene.\\n   No clickbait: the body must deliver what the hook promises. 1 emoji.\\n2. WHAT HAPPENED: 1-2 sentences, the news in plain words, with the key fact(s).\\n3. WHAT IT MEANS FOR YOU: 2-4 short emoji bullets, each a concrete takeaway or\\n   question to check, max 10 words each.\\n4. \\\"Catatan:\\\" line: status of the news + \\\"cek detail resminya sebelum\\n   mengambil keputusan\\\" (or equivalent). No emoji.\\n5. COMMENT TRIGGER: forced-choice A vs B about a real decision the audience\\n   makes on this topic. One natural question, then \\\"A.\\\" and \\\"B.\\\" lines with\\n   short memorable team names, same sentence structure, equal strength, no\\n   fear or time pressure. End with \\\"Jawab A atau B\\\" + ask for their reason.\\n   1 emoji. Forbidden: \\\"Komen di bawah ya!\\\", \\\"Menurut kamu gimana?\\\", \\\"Setuju?\\\"\\n6. CTA: one soft sentence starting with \\\"Kalau berguna\\\", max 25 words,\\n   combining save / share to a friend / one relevant Rumah123 action (cari\\n   properti, simulasi KPR, or baca panduan) each with a tiny benefit. 1 emoji.\\n7. SOURCE line: \\\"Sumber: <source>, <published date in dd/mm/yyyy>\\\".\\n\\nCONSTRAINTS\\n- Max 160 words excluding hashtags and the source line (aim for 120-150).\\n- 5-6 relevant hashtags on the last line, including #Rumah123.\\n- Do not invent statistics, quotes or names.\\n\\nIMAGE (the feed visual a designer or an image model will produce)\\n- headline: max 7 words, Bahasa Indonesia, readable on a phone thumbnail.\\n- subheadline: max 12 words, one key fact from the story.\\n- image_brief: one English sentence describing a photo/illustration with no\\n  text, no logos, no real people's faces.\\n- alt_text: one Bahasa Indonesia sentence describing the image for\\n  accessibility.\\n\\nPRIVATE WORKFLOW (do not show)\\nDraft 3 hooks with different angles, pick the one that is most specific to\\nthis story and most true to the facts. Write the caption. Then check every\\nnumber in your caption against the story text and remove any that are not\\nthere.\\n\\nOUTPUT\\nReturn only JSON, no markdown fences:\\n{\\n  \\\"hook\\\": \\\"<first line of caption>\\\",\\n  \\\"caption\\\": \\\"<full caption including hook, sections, source line; WITHOUT hashtags>\\\",\\n  \\\"hashtags\\\": [\\\"#Rumah123\\\", \\\"...\\\"],\\n  \\\"headline\\\": \\\"...\\\",\\n  \\\"subheadline\\\": \\\"...\\\",\\n  \\\"image_brief\\\": \\\"...\\\",\\n  \\\"alt_text\\\": \\\"...\\\",\\n  \\\"facts_used\\\": [\\\"<each fact you used, copied from the story>\\\"]\\n}\\n\";\nconst FIX_PROMPT = \"You wrote an Instagram post for Rumah123, but an automatic checker rejected it.\\n\\nFix ONLY the problems listed below. Keep everything else (voice, structure,\\nhook idea) the same unless a problem requires changing it. If a problem says\\na number is not in the source, remove that number or replace it with one that\\nappears in the story text exactly as written.\\n\\nPROBLEMS\\n{problems}\\n\\nSTORY (the only allowed source of facts)\\n{story}\\n\\nYOUR PREVIOUS POST (JSON)\\n{previous}\\n\\nReturn the corrected post as JSON with the same keys, no markdown fences.\\n\";\n\n// Mode: run once for all items. Input: raw items from the 3 RSS Read nodes (merged).\n// Output: ONE item holding the Gemini request body for the selection step + the candidate list.\nconst K = 3, DAYS = 7, MAX_CANDIDATES = 25;\nconst strip = (h) => (h || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\\s+/g, ' ').trim();\nconst norm = (t) => t.toLowerCase().replace(/\\s[-|–]\\s[^-|–]+$/, '').replace(/[^a-z0-9 ]/g, '').replace(/\\s+/g, ' ').trim();\nconst cutoff = new Date(Date.now() - DAYS * 864e5).toISOString().slice(0, 10);\n\nconst seen = new Set();\nconst candidates = [];\nfor (const { json: it } of $input.all()) {\n  let title = strip(it.title);\n  let source = it.creator || '';\n  if (title.includes(' - ')) { const i = title.lastIndexOf(' - '); source = source || title.slice(i + 3); title = title.slice(0, i); }\n  const published = new Date(it.isoDate || it.pubDate || Date.now()).toISOString().slice(0, 10);\n  let text = strip(it.contentSnippet || it.content || '');\n  if (text.startsWith(title)) text = text.slice(title.length).replace(/^[\\s\\-–]+/, '');\n  const blob = `${title} ${text}`.toLowerCase();\n  const key = norm(title);\n  if (!title || seen.has(key) || published < cutoff) continue;\n  if (CFG.BLOCKLIST.some((b) => blob.includes(b)) || !CFG.KEYWORDS.some((k) => blob.includes(k))) continue;\n  seen.add(key);\n  candidates.push({ id: key.split(' ').slice(0, 6).join('-'), title, source: source || 'Google News', published, link: it.link, text: text || title });\n}\ncandidates.sort((a, b) => b.published.localeCompare(a.published));\nconst top = candidates.slice(0, MAX_CANDIDATES);\nif (!top.length) throw new Error('No relevant property news this week - check the RSS nodes.');\n\nconst system = SELECT_PROMPT.replace('{k}', String(K));\nconst user = 'ITEMS:\\n' + JSON.stringify(top.map(({ link, ...rest }) => rest));\nreturn [{ json: { candidates: top, body: geminiBody(system, user, 0.2) } }];\n"
+      },
+      "name": "Filter, dedupe & build selection prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        300
+      ],
+      "id": "node-05"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "name": "Gemini: pick 3 stories",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        920,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_ME",
+          "name": "Gemini API key (header x-goog-api-key)"
+        }
+      },
+      "id": "node-06"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ---- shared helpers (injected at the top of every Code node by scripts/build_n8n.py) ----\n// JS port of src/ig_generator/validate.py. Keep the two in sync; tests/test_n8n_parity.py checks it.\nconst CFG = {\n  MAX_WORDS: 160, HOOK_MAX_WORDS: 12, HASHTAG_MIN: 5, HASHTAG_MAX: 6, REQUIRED_HASHTAG: '#Rumah123',\n  BANNED: ['komen di bawah ya', 'menurut kamu gimana', 'setuju?', 'dijamin', 'pasti acc', 'auto acc', '100%',\n    'solusi', 'optimalkan', 'wujudkan', 'biaya tersembunyi', 'hidden cost', 'jangan sampai menyesal', 'buruan'],\n  REQUIRED: ['Catatan:', 'Jawab A atau B', 'Kalau berguna', 'Sumber:'],\n  KEYWORDS: ['kpr', 'properti', 'rumah', 'perumahan', 'apartemen', 'hunian', 'rusun', 'flpp', 'tapera', 'bphtb',\n    'ppn dtp', 'developer', 'pengembang', 'sewa', 'kontrakan', 'tanah', 'suku bunga', 'uang muka', 'dp 0'],\n  BLOCKLIST: ['tewas', 'meninggal', 'korban', 'kebakaran', 'banjir', 'longsor', 'gempa', 'pembunuhan', 'korupsi',\n    'tersangka', 'ditangkap', 'penipuan', 'sengketa'],\n};\nconst NUM_RE = /(?<![A-Za-z0-9])\\d+(?:[.,]\\d+)*(?![A-Za-z0-9])/g;\nconst RP_RE = /\\bRp\\.?(?=\\d)/gi;\nconst EMOJI_RE = /[\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}\\u{1F000}-\\u{1F2FF}\\u{2B00}-\\u{2BFF}]/gu;\nconst NOT_FINAL_RE = /\\b(rencana\\w*|digodok|menggodok|belum final|usulan|wacana|dibahas|pembahasan|akan|masih disusun|belum berlaku)\\b/i;\n\nconst wordCount = (t) => ((t || '').match(/[\\w#@%/.,'-]+/g) || []).length;\nconst numVariants = (n) => new Set([n, n.replace(/,/g, '.'), n.replace(/\\./g, ','), n.replace(/[.,]/g, '')]);\n\nfunction numbersNotInSource(text, source) {\n  text = (text || '').replace(RP_RE, 'Rp '); source = (source || '').replace(RP_RE, 'Rp ');\n  const src = new Set();\n  for (const n of source.match(NUM_RE) || []) for (const v of numVariants(n)) src.add(v);\n  const missing = new Set();\n  for (const n of text.match(NUM_RE) || []) if (![...numVariants(n)].some((v) => src.has(v))) missing.add(n);\n  return [...missing].sort();\n}\n\nfunction validatePost(post, story, status) {\n  const P = [];\n  const caption = (post.caption || '').trim();\n  if (!caption) return ['Caption is empty.'];\n  const lines = caption.split('\\n');\n  const hook = (post.hook || lines[0]).trim();\n  const body = lines.filter((l) => !l.trim().startsWith('Sumber:')).join('\\n');\n  const sourceLine = (lines.filter((l) => l.trim().startsWith('Sumber:')).pop() || '').trim();\n  const low = caption.toLowerCase();\n  const tags = post.hashtags || [];\n\n  if (lines[0].trim() !== hook) P.push('The `hook` field must be exactly the first line of the caption.');\n  if (wordCount(hook) > CFG.HOOK_MAX_WORDS) P.push(`Hook has ${wordCount(hook)} words; max is ${CFG.HOOK_MAX_WORDS}.`);\n  const n = wordCount(body);\n  if (n > CFG.MAX_WORDS) P.push(`Caption has ${n} words (excluding hashtags and source line); max is ${CFG.MAX_WORDS}. Shorten it.`);\n  for (const m of CFG.REQUIRED) if (!low.includes(m.toLowerCase())) P.push(`Missing required element \"${m}\".`);\n  if (!/^\\s*A\\./m.test(caption) || !/^\\s*B\\./m.test(caption)) P.push('Comment trigger must have one line starting \"A.\" and one starting \"B.\".');\n  if (!caption.includes('\\n\\n')) P.push('Sections must be separated by blank lines.');\n  if (caption.includes('#')) P.push('Hashtags must be in the `hashtags` list, not inside the caption.');\n  const cta = lines.find((l) => l.trim().toLowerCase().startsWith('kalau berguna')) || '';\n  if (cta && wordCount(cta) > 25) P.push(`CTA has ${wordCount(cta)} words; max is 25.`);\n  for (const b of CFG.BANNED) if (low.includes(b)) P.push(`Banned phrase used: \"${b}\".`);\n  if ((hook.match(EMOJI_RE) || []).length > 2) P.push('Hook has more than 2 emoji.');\n  if ((caption.match(EMOJI_RE) || []).length > 12) P.push('Too many emoji overall (max 12).');\n  if (tags.length < CFG.HASHTAG_MIN || tags.length > CFG.HASHTAG_MAX) P.push(`Use ${CFG.HASHTAG_MIN}-${CFG.HASHTAG_MAX} hashtags (got ${tags.length}).`);\n  if (!tags.includes(CFG.REQUIRED_HASHTAG)) P.push(`Hashtags must include ${CFG.REQUIRED_HASHTAG}.`);\n  const src = `${story.title || ''}\\n${story.text || ''}`;\n  for (const [field, txt] of [['caption', body], ['headline', post.headline], ['subheadline', post.subheadline]]) {\n    const miss = numbersNotInSource(txt, src);\n    if (miss.length) P.push(`${field}: these numbers do not appear in the story text: [${miss.map((m) => `'${m}'`).join(', ')}]. Remove them or use the exact figure from the story.`);\n  }\n  if (sourceLine && story.published) {\n    const [y, mo, d] = story.published.split('-');\n    if (!sourceLine.includes(`${d}/${mo}/${y}`)) P.push(`Source line must contain the published date \"${d}/${mo}/${y}\".`);\n    if (story.source && !sourceLine.toLowerCase().includes(story.source.toLowerCase().split(' ')[0]))\n      P.push(`Source line must name the outlet \"${story.source}\".`);\n  }\n  if (['planned', 'proposal'].includes(status) && !NOT_FINAL_RE.test(caption))\n    P.push('This story is not final yet (planned/proposal). Say so clearly, e.g. \"masih digodok\" or \"rencananya\".');\n  if (wordCount(post.headline) > 7) P.push('headline must be max 7 words.');\n  if (wordCount(post.subheadline) > 12) P.push('subheadline must be max 12 words.');\n  for (const f of ['headline', 'subheadline', 'image_brief', 'alt_text']) if (!post[f]) P.push(`Missing field \\`${f}\\`.`);\n  return P;\n}\n\nfunction extractJson(text) {\n  text = (text || '').trim().replace(/^```(?:json)?\\s*|\\s*```$/g, '');\n  try { return JSON.parse(text); } catch (e) {\n    const s = text.indexOf('{'), t = text.lastIndexOf('}');\n    if (s !== -1 && t > s) return JSON.parse(text.slice(s, t + 1));\n    throw e;\n  }\n}\n\nfunction geminiText(resp) {\n  return ((((resp.candidates || [])[0] || {}).content || {}).parts || []).map((p) => p.text || '').join('');\n}\n\nfunction geminiBody(system, user, temperature) {\n  return {\n    systemInstruction: { parts: [{ text: system }] },\n    contents: [{ role: 'user', parts: [{ text: user }] }],\n    generationConfig: { temperature, responseMimeType: 'application/json' },\n  };\n}\n// ---- end shared helpers ----\n\nconst SELECT_PROMPT = \"ROLE\\nYou are the content editor for Rumah123, Indonesia's leading property platform.\\nEvery week you read the latest Indonesian property news and decide which stories\\nare worth turning into Instagram posts for Rumah123's audience.\\n\\nAUDIENCE YOU SERVE\\nPeople who are searching for, financing, renting or investing in property in\\nIndonesia: first-time buyers (25-35), young families, renters thinking about\\nbuying, and small investors. They want to know \\\"what does this news change for\\nme?\\\", not industry gossip.\\n\\nINPUT\\nA JSON list of news items. Each item has: id, title, source, published, text.\\n`text` is the only thing you know about the story. Do not use outside knowledge.\\n\\nTASK\\n1. Score every item from 1-5 on each criterion:\\n   - impact: does it change a decision for a buyer/renter/investor (cost,\\n     eligibility, timing, location, rules)?\\n   - freshness: is it new this week (not a recap or evergreen tip)?\\n   - fact_richness: does `text` contain concrete, checkable facts (dates,\\n     amounts, rules, who is eligible)?\\n   - brand_safety: 5 = safe; 1 = disaster, crime, lawsuit, political fight,\\n     a single developer's or bank's sales promo, or anything that would make\\n     Rumah123 look like it is advertising a third party.\\n2. Reject any item with brand_safety <= 2 or fact_richness <= 2.\\n3. Pick exactly {k} items with the highest total score. They must cover\\n   DIFFERENT topics (two stories about the same policy count as one topic;\\n   keep the more factual one).\\n4. For each pick, choose the audience it matters most to and a post angle:\\n   the one practical takeaway that audience gets from the story.\\n5. Extract key_facts: 3-5 short facts copied from `text`. Every number, date,\\n   percentage and name in a key fact must appear in `text` exactly as written.\\n   If the text says a policy is planned, proposed or still being discussed,\\n   the key fact must say so.\\n\\nOUTPUT\\nReturn only JSON, no markdown fences:\\n{\\n  \\\"picks\\\": [\\n    {\\n      \\\"id\\\": \\\"<item id>\\\",\\n      \\\"audience\\\": \\\"<one specific audience>\\\",\\n      \\\"angle\\\": \\\"<one sentence: the practical takeaway for that audience>\\\",\\n      \\\"status\\\": \\\"<final | planned | proposal | event>\\\",\\n      \\\"key_facts\\\": [\\\"...\\\", \\\"...\\\"],\\n      \\\"scores\\\": {\\\"impact\\\": 0, \\\"freshness\\\": 0, \\\"fact_richness\\\": 0, \\\"brand_safety\\\": 0},\\n      \\\"why\\\": \\\"<one sentence>\\\"\\n    }\\n  ],\\n  \\\"rejected\\\": [{\\\"id\\\": \\\"<item id>\\\", \\\"reason\\\": \\\"<short reason>\\\"}]\\n}\\n\";\nconst WRITE_PROMPT = \"ROLE\\nYou are the senior social media copywriter for Rumah123, Indonesia's leading\\nproperty platform. Brand voice: professional, trustworthy, relatable, like a\\nsmart friend who knows property very well. Warm, witty, never pushy, never\\nfear-mongering, never salesy.\\n\\nTASK\\nTurn ONE property news story into ONE Instagram post (feed image + caption) in\\ncasual-but-credible Bahasa Indonesia (\\\"kamu\\\" style, natural everyday phrasing,\\nno stiff formal language, no forced slang, no corporate buzzwords like\\n\\\"solusi\\\", \\\"optimalkan\\\", \\\"wujudkan\\\").\\n\\nINPUT\\n- story: title, source, published date, text\\n- audience: who this post is for\\n- angle: the practical takeaway for that audience\\n- status: final | planned | proposal | event\\n- key_facts: facts already extracted from the story\\n\\nFACT RULES (most important - a wrong fact is worse than a boring post)\\n- Use ONLY facts in `story.text` / `key_facts`. No outside knowledge.\\n- Every number, percentage, date, amount and proper name you write must appear\\n  in the story exactly as written there. If you are not sure, leave it out.\\n- If status is \\\"planned\\\" or \\\"proposal\\\", say clearly that it is not final yet\\n  (e.g. \\\"masih digodok\\\", \\\"rencananya\\\", \\\"belum final\\\").\\n- Never promise approval, prices, or returns. Never say \\\"pasti\\\", \\\"dijamin\\\",\\n  \\\"100%\\\", \\\"auto ACC\\\".\\n- Do not advertise a specific bank, developer or project. If the story is about\\n  one, focus on the takeaway that applies to everyone.\\n\\nCAPTION STRUCTURE (blank line between every section)\\n1. HOOK: first line only, max 12 words, clear in 2 seconds, makes the audience\\n   think \\\"ini aku banget\\\". Self-roast, plot twist, or specific everyday scene.\\n   No clickbait: the body must deliver what the hook promises. 1 emoji.\\n2. WHAT HAPPENED: 1-2 sentences, the news in plain words, with the key fact(s).\\n3. WHAT IT MEANS FOR YOU: 2-4 short emoji bullets, each a concrete takeaway or\\n   question to check, max 10 words each.\\n4. \\\"Catatan:\\\" line: status of the news + \\\"cek detail resminya sebelum\\n   mengambil keputusan\\\" (or equivalent). No emoji.\\n5. COMMENT TRIGGER: forced-choice A vs B about a real decision the audience\\n   makes on this topic. One natural question, then \\\"A.\\\" and \\\"B.\\\" lines with\\n   short memorable team names, same sentence structure, equal strength, no\\n   fear or time pressure. End with \\\"Jawab A atau B\\\" + ask for their reason.\\n   1 emoji. Forbidden: \\\"Komen di bawah ya!\\\", \\\"Menurut kamu gimana?\\\", \\\"Setuju?\\\"\\n6. CTA: one soft sentence starting with \\\"Kalau berguna\\\", max 25 words,\\n   combining save / share to a friend / one relevant Rumah123 action (cari\\n   properti, simulasi KPR, or baca panduan) each with a tiny benefit. 1 emoji.\\n7. SOURCE line: \\\"Sumber: <source>, <published date in dd/mm/yyyy>\\\".\\n\\nCONSTRAINTS\\n- Max 160 words excluding hashtags and the source line (aim for 120-150).\\n- 5-6 relevant hashtags on the last line, including #Rumah123.\\n- Do not invent statistics, quotes or names.\\n\\nIMAGE (the feed visual a designer or an image model will produce)\\n- headline: max 7 words, Bahasa Indonesia, readable on a phone thumbnail.\\n- subheadline: max 12 words, one key fact from the story.\\n- image_brief: one English sentence describing a photo/illustration with no\\n  text, no logos, no real people's faces.\\n- alt_text: one Bahasa Indonesia sentence describing the image for\\n  accessibility.\\n\\nPRIVATE WORKFLOW (do not show)\\nDraft 3 hooks with different angles, pick the one that is most specific to\\nthis story and most true to the facts. Write the caption. Then check every\\nnumber in your caption against the story text and remove any that are not\\nthere.\\n\\nOUTPUT\\nReturn only JSON, no markdown fences:\\n{\\n  \\\"hook\\\": \\\"<first line of caption>\\\",\\n  \\\"caption\\\": \\\"<full caption including hook, sections, source line; WITHOUT hashtags>\\\",\\n  \\\"hashtags\\\": [\\\"#Rumah123\\\", \\\"...\\\"],\\n  \\\"headline\\\": \\\"...\\\",\\n  \\\"subheadline\\\": \\\"...\\\",\\n  \\\"image_brief\\\": \\\"...\\\",\\n  \\\"alt_text\\\": \\\"...\\\",\\n  \\\"facts_used\\\": [\\\"<each fact you used, copied from the story>\\\"]\\n}\\n\";\nconst FIX_PROMPT = \"You wrote an Instagram post for Rumah123, but an automatic checker rejected it.\\n\\nFix ONLY the problems listed below. Keep everything else (voice, structure,\\nhook idea) the same unless a problem requires changing it. If a problem says\\na number is not in the source, remove that number or replace it with one that\\nappears in the story text exactly as written.\\n\\nPROBLEMS\\n{problems}\\n\\nSTORY (the only allowed source of facts)\\n{story}\\n\\nYOUR PREVIOUS POST (JSON)\\n{previous}\\n\\nReturn the corrected post as JSON with the same keys, no markdown fences.\\n\";\n\n// Mode: run once for all items. Input: Gemini response for the selection step.\n// Output: one item per picked story, each carrying the Gemini request body for the writing step.\nconst res = extractJson(geminiText($input.first().json));\nconst candidates = $('Filter, dedupe & build selection prompt').first().json.candidates;\nconst byId = Object.fromEntries(candidates.map((c) => [c.id, c]));\nconst out = [];\nfor (const p of res.picks || []) {\n  const story = byId[p.id];\n  if (!story) continue;                                   // model invented an id\n  const src = story.title + '\\n' + story.text;\n  p.key_facts = (p.key_facts || []).filter((f) => numbersNotInSource(f, src).length === 0);  // drop ungrounded facts\n  const brief = { audience: p.audience, angle: p.angle, status: p.status, key_facts: p.key_facts };\n  const storyIn = { title: story.title, source: story.source, published: story.published, text: story.text };\n  const user = 'STORY:\\n' + JSON.stringify(storyIn) + '\\n\\nBRIEF:\\n' + JSON.stringify(brief);\n  out.push({ json: { story, pick: p, body: geminiBody(WRITE_PROMPT, user, 0.8) } });\n}\nif (!out.length) throw new Error('Selector returned no usable picks: ' + JSON.stringify(res).slice(0, 300));\nreturn out;\n"
+      },
+      "name": "Parse picks & build write prompts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1140,
+        300
+      ],
+      "id": "node-07"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "name": "Gemini: write post",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1360,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_ME",
+          "name": "Gemini API key (header x-goog-api-key)"
+        }
+      },
+      "id": "node-08"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ---- shared helpers (injected at the top of every Code node by scripts/build_n8n.py) ----\n// JS port of src/ig_generator/validate.py. Keep the two in sync; tests/test_n8n_parity.py checks it.\nconst CFG = {\n  MAX_WORDS: 160, HOOK_MAX_WORDS: 12, HASHTAG_MIN: 5, HASHTAG_MAX: 6, REQUIRED_HASHTAG: '#Rumah123',\n  BANNED: ['komen di bawah ya', 'menurut kamu gimana', 'setuju?', 'dijamin', 'pasti acc', 'auto acc', '100%',\n    'solusi', 'optimalkan', 'wujudkan', 'biaya tersembunyi', 'hidden cost', 'jangan sampai menyesal', 'buruan'],\n  REQUIRED: ['Catatan:', 'Jawab A atau B', 'Kalau berguna', 'Sumber:'],\n  KEYWORDS: ['kpr', 'properti', 'rumah', 'perumahan', 'apartemen', 'hunian', 'rusun', 'flpp', 'tapera', 'bphtb',\n    'ppn dtp', 'developer', 'pengembang', 'sewa', 'kontrakan', 'tanah', 'suku bunga', 'uang muka', 'dp 0'],\n  BLOCKLIST: ['tewas', 'meninggal', 'korban', 'kebakaran', 'banjir', 'longsor', 'gempa', 'pembunuhan', 'korupsi',\n    'tersangka', 'ditangkap', 'penipuan', 'sengketa'],\n};\nconst NUM_RE = /(?<![A-Za-z0-9])\\d+(?:[.,]\\d+)*(?![A-Za-z0-9])/g;\nconst RP_RE = /\\bRp\\.?(?=\\d)/gi;\nconst EMOJI_RE = /[\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}\\u{1F000}-\\u{1F2FF}\\u{2B00}-\\u{2BFF}]/gu;\nconst NOT_FINAL_RE = /\\b(rencana\\w*|digodok|menggodok|belum final|usulan|wacana|dibahas|pembahasan|akan|masih disusun|belum berlaku)\\b/i;\n\nconst wordCount = (t) => ((t || '').match(/[\\w#@%/.,'-]+/g) || []).length;\nconst numVariants = (n) => new Set([n, n.replace(/,/g, '.'), n.replace(/\\./g, ','), n.replace(/[.,]/g, '')]);\n\nfunction numbersNotInSource(text, source) {\n  text = (text || '').replace(RP_RE, 'Rp '); source = (source || '').replace(RP_RE, 'Rp ');\n  const src = new Set();\n  for (const n of source.match(NUM_RE) || []) for (const v of numVariants(n)) src.add(v);\n  const missing = new Set();\n  for (const n of text.match(NUM_RE) || []) if (![...numVariants(n)].some((v) => src.has(v))) missing.add(n);\n  return [...missing].sort();\n}\n\nfunction validatePost(post, story, status) {\n  const P = [];\n  const caption = (post.caption || '').trim();\n  if (!caption) return ['Caption is empty.'];\n  const lines = caption.split('\\n');\n  const hook = (post.hook || lines[0]).trim();\n  const body = lines.filter((l) => !l.trim().startsWith('Sumber:')).join('\\n');\n  const sourceLine = (lines.filter((l) => l.trim().startsWith('Sumber:')).pop() || '').trim();\n  const low = caption.toLowerCase();\n  const tags = post.hashtags || [];\n\n  if (lines[0].trim() !== hook) P.push('The `hook` field must be exactly the first line of the caption.');\n  if (wordCount(hook) > CFG.HOOK_MAX_WORDS) P.push(`Hook has ${wordCount(hook)} words; max is ${CFG.HOOK_MAX_WORDS}.`);\n  const n = wordCount(body);\n  if (n > CFG.MAX_WORDS) P.push(`Caption has ${n} words (excluding hashtags and source line); max is ${CFG.MAX_WORDS}. Shorten it.`);\n  for (const m of CFG.REQUIRED) if (!low.includes(m.toLowerCase())) P.push(`Missing required element \"${m}\".`);\n  if (!/^\\s*A\\./m.test(caption) || !/^\\s*B\\./m.test(caption)) P.push('Comment trigger must have one line starting \"A.\" and one starting \"B.\".');\n  if (!caption.includes('\\n\\n')) P.push('Sections must be separated by blank lines.');\n  if (caption.includes('#')) P.push('Hashtags must be in the `hashtags` list, not inside the caption.');\n  const cta = lines.find((l) => l.trim().toLowerCase().startsWith('kalau berguna')) || '';\n  if (cta && wordCount(cta) > 25) P.push(`CTA has ${wordCount(cta)} words; max is 25.`);\n  for (const b of CFG.BANNED) if (low.includes(b)) P.push(`Banned phrase used: \"${b}\".`);\n  if ((hook.match(EMOJI_RE) || []).length > 2) P.push('Hook has more than 2 emoji.');\n  if ((caption.match(EMOJI_RE) || []).length > 12) P.push('Too many emoji overall (max 12).');\n  if (tags.length < CFG.HASHTAG_MIN || tags.length > CFG.HASHTAG_MAX) P.push(`Use ${CFG.HASHTAG_MIN}-${CFG.HASHTAG_MAX} hashtags (got ${tags.length}).`);\n  if (!tags.includes(CFG.REQUIRED_HASHTAG)) P.push(`Hashtags must include ${CFG.REQUIRED_HASHTAG}.`);\n  const src = `${story.title || ''}\\n${story.text || ''}`;\n  for (const [field, txt] of [['caption', body], ['headline', post.headline], ['subheadline', post.subheadline]]) {\n    const miss = numbersNotInSource(txt, src);\n    if (miss.length) P.push(`${field}: these numbers do not appear in the story text: [${miss.map((m) => `'${m}'`).join(', ')}]. Remove them or use the exact figure from the story.`);\n  }\n  if (sourceLine && story.published) {\n    const [y, mo, d] = story.published.split('-');\n    if (!sourceLine.includes(`${d}/${mo}/${y}`)) P.push(`Source line must contain the published date \"${d}/${mo}/${y}\".`);\n    if (story.source && !sourceLine.toLowerCase().includes(story.source.toLowerCase().split(' ')[0]))\n      P.push(`Source line must name the outlet \"${story.source}\".`);\n  }\n  if (['planned', 'proposal'].includes(status) && !NOT_FINAL_RE.test(caption))\n    P.push('This story is not final yet (planned/proposal). Say so clearly, e.g. \"masih digodok\" or \"rencananya\".');\n  if (wordCount(post.headline) > 7) P.push('headline must be max 7 words.');\n  if (wordCount(post.subheadline) > 12) P.push('subheadline must be max 12 words.');\n  for (const f of ['headline', 'subheadline', 'image_brief', 'alt_text']) if (!post[f]) P.push(`Missing field \\`${f}\\`.`);\n  return P;\n}\n\nfunction extractJson(text) {\n  text = (text || '').trim().replace(/^```(?:json)?\\s*|\\s*```$/g, '');\n  try { return JSON.parse(text); } catch (e) {\n    const s = text.indexOf('{'), t = text.lastIndexOf('}');\n    if (s !== -1 && t > s) return JSON.parse(text.slice(s, t + 1));\n    throw e;\n  }\n}\n\nfunction geminiText(resp) {\n  return ((((resp.candidates || [])[0] || {}).content || {}).parts || []).map((p) => p.text || '').join('');\n}\n\nfunction geminiBody(system, user, temperature) {\n  return {\n    systemInstruction: { parts: [{ text: system }] },\n    contents: [{ role: 'user', parts: [{ text: user }] }],\n    generationConfig: { temperature, responseMimeType: 'application/json' },\n  };\n}\n// ---- end shared helpers ----\n\nconst SELECT_PROMPT = \"ROLE\\nYou are the content editor for Rumah123, Indonesia's leading property platform.\\nEvery week you read the latest Indonesian property news and decide which stories\\nare worth turning into Instagram posts for Rumah123's audience.\\n\\nAUDIENCE YOU SERVE\\nPeople who are searching for, financing, renting or investing in property in\\nIndonesia: first-time buyers (25-35), young families, renters thinking about\\nbuying, and small investors. They want to know \\\"what does this news change for\\nme?\\\", not industry gossip.\\n\\nINPUT\\nA JSON list of news items. Each item has: id, title, source, published, text.\\n`text` is the only thing you know about the story. Do not use outside knowledge.\\n\\nTASK\\n1. Score every item from 1-5 on each criterion:\\n   - impact: does it change a decision for a buyer/renter/investor (cost,\\n     eligibility, timing, location, rules)?\\n   - freshness: is it new this week (not a recap or evergreen tip)?\\n   - fact_richness: does `text` contain concrete, checkable facts (dates,\\n     amounts, rules, who is eligible)?\\n   - brand_safety: 5 = safe; 1 = disaster, crime, lawsuit, political fight,\\n     a single developer's or bank's sales promo, or anything that would make\\n     Rumah123 look like it is advertising a third party.\\n2. Reject any item with brand_safety <= 2 or fact_richness <= 2.\\n3. Pick exactly {k} items with the highest total score. They must cover\\n   DIFFERENT topics (two stories about the same policy count as one topic;\\n   keep the more factual one).\\n4. For each pick, choose the audience it matters most to and a post angle:\\n   the one practical takeaway that audience gets from the story.\\n5. Extract key_facts: 3-5 short facts copied from `text`. Every number, date,\\n   percentage and name in a key fact must appear in `text` exactly as written.\\n   If the text says a policy is planned, proposed or still being discussed,\\n   the key fact must say so.\\n\\nOUTPUT\\nReturn only JSON, no markdown fences:\\n{\\n  \\\"picks\\\": [\\n    {\\n      \\\"id\\\": \\\"<item id>\\\",\\n      \\\"audience\\\": \\\"<one specific audience>\\\",\\n      \\\"angle\\\": \\\"<one sentence: the practical takeaway for that audience>\\\",\\n      \\\"status\\\": \\\"<final | planned | proposal | event>\\\",\\n      \\\"key_facts\\\": [\\\"...\\\", \\\"...\\\"],\\n      \\\"scores\\\": {\\\"impact\\\": 0, \\\"freshness\\\": 0, \\\"fact_richness\\\": 0, \\\"brand_safety\\\": 0},\\n      \\\"why\\\": \\\"<one sentence>\\\"\\n    }\\n  ],\\n  \\\"rejected\\\": [{\\\"id\\\": \\\"<item id>\\\", \\\"reason\\\": \\\"<short reason>\\\"}]\\n}\\n\";\nconst WRITE_PROMPT = \"ROLE\\nYou are the senior social media copywriter for Rumah123, Indonesia's leading\\nproperty platform. Brand voice: professional, trustworthy, relatable, like a\\nsmart friend who knows property very well. Warm, witty, never pushy, never\\nfear-mongering, never salesy.\\n\\nTASK\\nTurn ONE property news story into ONE Instagram post (feed image + caption) in\\ncasual-but-credible Bahasa Indonesia (\\\"kamu\\\" style, natural everyday phrasing,\\nno stiff formal language, no forced slang, no corporate buzzwords like\\n\\\"solusi\\\", \\\"optimalkan\\\", \\\"wujudkan\\\").\\n\\nINPUT\\n- story: title, source, published date, text\\n- audience: who this post is for\\n- angle: the practical takeaway for that audience\\n- status: final | planned | proposal | event\\n- key_facts: facts already extracted from the story\\n\\nFACT RULES (most important - a wrong fact is worse than a boring post)\\n- Use ONLY facts in `story.text` / `key_facts`. No outside knowledge.\\n- Every number, percentage, date, amount and proper name you write must appear\\n  in the story exactly as written there. If you are not sure, leave it out.\\n- If status is \\\"planned\\\" or \\\"proposal\\\", say clearly that it is not final yet\\n  (e.g. \\\"masih digodok\\\", \\\"rencananya\\\", \\\"belum final\\\").\\n- Never promise approval, prices, or returns. Never say \\\"pasti\\\", \\\"dijamin\\\",\\n  \\\"100%\\\", \\\"auto ACC\\\".\\n- Do not advertise a specific bank, developer or project. If the story is about\\n  one, focus on the takeaway that applies to everyone.\\n\\nCAPTION STRUCTURE (blank line between every section)\\n1. HOOK: first line only, max 12 words, clear in 2 seconds, makes the audience\\n   think \\\"ini aku banget\\\". Self-roast, plot twist, or specific everyday scene.\\n   No clickbait: the body must deliver what the hook promises. 1 emoji.\\n2. WHAT HAPPENED: 1-2 sentences, the news in plain words, with the key fact(s).\\n3. WHAT IT MEANS FOR YOU: 2-4 short emoji bullets, each a concrete takeaway or\\n   question to check, max 10 words each.\\n4. \\\"Catatan:\\\" line: status of the news + \\\"cek detail resminya sebelum\\n   mengambil keputusan\\\" (or equivalent). No emoji.\\n5. COMMENT TRIGGER: forced-choice A vs B about a real decision the audience\\n   makes on this topic. One natural question, then \\\"A.\\\" and \\\"B.\\\" lines with\\n   short memorable team names, same sentence structure, equal strength, no\\n   fear or time pressure. End with \\\"Jawab A atau B\\\" + ask for their reason.\\n   1 emoji. Forbidden: \\\"Komen di bawah ya!\\\", \\\"Menurut kamu gimana?\\\", \\\"Setuju?\\\"\\n6. CTA: one soft sentence starting with \\\"Kalau berguna\\\", max 25 words,\\n   combining save / share to a friend / one relevant Rumah123 action (cari\\n   properti, simulasi KPR, or baca panduan) each with a tiny benefit. 1 emoji.\\n7. SOURCE line: \\\"Sumber: <source>, <published date in dd/mm/yyyy>\\\".\\n\\nCONSTRAINTS\\n- Max 160 words excluding hashtags and the source line (aim for 120-150).\\n- 5-6 relevant hashtags on the last line, including #Rumah123.\\n- Do not invent statistics, quotes or names.\\n\\nIMAGE (the feed visual a designer or an image model will produce)\\n- headline: max 7 words, Bahasa Indonesia, readable on a phone thumbnail.\\n- subheadline: max 12 words, one key fact from the story.\\n- image_brief: one English sentence describing a photo/illustration with no\\n  text, no logos, no real people's faces.\\n- alt_text: one Bahasa Indonesia sentence describing the image for\\n  accessibility.\\n\\nPRIVATE WORKFLOW (do not show)\\nDraft 3 hooks with different angles, pick the one that is most specific to\\nthis story and most true to the facts. Write the caption. Then check every\\nnumber in your caption against the story text and remove any that are not\\nthere.\\n\\nOUTPUT\\nReturn only JSON, no markdown fences:\\n{\\n  \\\"hook\\\": \\\"<first line of caption>\\\",\\n  \\\"caption\\\": \\\"<full caption including hook, sections, source line; WITHOUT hashtags>\\\",\\n  \\\"hashtags\\\": [\\\"#Rumah123\\\", \\\"...\\\"],\\n  \\\"headline\\\": \\\"...\\\",\\n  \\\"subheadline\\\": \\\"...\\\",\\n  \\\"image_brief\\\": \\\"...\\\",\\n  \\\"alt_text\\\": \\\"...\\\",\\n  \\\"facts_used\\\": [\\\"<each fact you used, copied from the story>\\\"]\\n}\\n\";\nconst FIX_PROMPT = \"You wrote an Instagram post for Rumah123, but an automatic checker rejected it.\\n\\nFix ONLY the problems listed below. Keep everything else (voice, structure,\\nhook idea) the same unless a problem requires changing it. If a problem says\\na number is not in the source, remove that number or replace it with one that\\nappears in the story text exactly as written.\\n\\nPROBLEMS\\n{problems}\\n\\nSTORY (the only allowed source of facts)\\n{story}\\n\\nYOUR PREVIOUS POST (JSON)\\n{previous}\\n\\nReturn the corrected post as JSON with the same keys, no markdown fences.\\n\";\n\n// Mode: run once for each item. Input: Gemini response for one post.\n// Output: post + validator result; if invalid, also the Gemini request body for one repair round.\nconst ctx = $('Parse picks & build write prompts').item.json;\nlet post, problems;\ntry {\n  post = extractJson(geminiText($json));\n  problems = validatePost(post, ctx.story, ctx.pick.status);\n} catch (e) {\n  post = {}; problems = ['Model did not return valid JSON: ' + e.message];\n}\nconst storyIn = { title: ctx.story.title, source: ctx.story.source, published: ctx.story.published, text: ctx.story.text };\nconst fixUser = FIX_PROMPT\n  .replace('{problems}', problems.map((p) => '- ' + p).join('\\n'))\n  .replace('{story}', JSON.stringify(storyIn))\n  .replace('{previous}', JSON.stringify(post));\nreturn { json: { story: ctx.story, pick: ctx.pick, post, problems, valid: problems.length === 0, attempts: 1,\n  body: geminiBody(WRITE_PROMPT, fixUser, 0.3) } };\n",
+        "mode": "runOnceForEachItem"
+      },
+      "name": "Validate post",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1580,
+        300
+      ],
+      "id": "node-09"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "valid-check",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Passed checks?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1800,
+        300
+      ],
+      "id": "node-10"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "name": "Gemini: fix post",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2020,
+        440
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_ME",
+          "name": "Gemini API key (header x-goog-api-key)"
+        }
+      },
+      "id": "node-11"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ---- shared helpers (injected at the top of every Code node by scripts/build_n8n.py) ----\n// JS port of src/ig_generator/validate.py. Keep the two in sync; tests/test_n8n_parity.py checks it.\nconst CFG = {\n  MAX_WORDS: 160, HOOK_MAX_WORDS: 12, HASHTAG_MIN: 5, HASHTAG_MAX: 6, REQUIRED_HASHTAG: '#Rumah123',\n  BANNED: ['komen di bawah ya', 'menurut kamu gimana', 'setuju?', 'dijamin', 'pasti acc', 'auto acc', '100%',\n    'solusi', 'optimalkan', 'wujudkan', 'biaya tersembunyi', 'hidden cost', 'jangan sampai menyesal', 'buruan'],\n  REQUIRED: ['Catatan:', 'Jawab A atau B', 'Kalau berguna', 'Sumber:'],\n  KEYWORDS: ['kpr', 'properti', 'rumah', 'perumahan', 'apartemen', 'hunian', 'rusun', 'flpp', 'tapera', 'bphtb',\n    'ppn dtp', 'developer', 'pengembang', 'sewa', 'kontrakan', 'tanah', 'suku bunga', 'uang muka', 'dp 0'],\n  BLOCKLIST: ['tewas', 'meninggal', 'korban', 'kebakaran', 'banjir', 'longsor', 'gempa', 'pembunuhan', 'korupsi',\n    'tersangka', 'ditangkap', 'penipuan', 'sengketa'],\n};\nconst NUM_RE = /(?<![A-Za-z0-9])\\d+(?:[.,]\\d+)*(?![A-Za-z0-9])/g;\nconst RP_RE = /\\bRp\\.?(?=\\d)/gi;\nconst EMOJI_RE = /[\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}\\u{1F000}-\\u{1F2FF}\\u{2B00}-\\u{2BFF}]/gu;\nconst NOT_FINAL_RE = /\\b(rencana\\w*|digodok|menggodok|belum final|usulan|wacana|dibahas|pembahasan|akan|masih disusun|belum berlaku)\\b/i;\n\nconst wordCount = (t) => ((t || '').match(/[\\w#@%/.,'-]+/g) || []).length;\nconst numVariants = (n) => new Set([n, n.replace(/,/g, '.'), n.replace(/\\./g, ','), n.replace(/[.,]/g, '')]);\n\nfunction numbersNotInSource(text, source) {\n  text = (text || '').replace(RP_RE, 'Rp '); source = (source || '').replace(RP_RE, 'Rp ');\n  const src = new Set();\n  for (const n of source.match(NUM_RE) || []) for (const v of numVariants(n)) src.add(v);\n  const missing = new Set();\n  for (const n of text.match(NUM_RE) || []) if (![...numVariants(n)].some((v) => src.has(v))) missing.add(n);\n  return [...missing].sort();\n}\n\nfunction validatePost(post, story, status) {\n  const P = [];\n  const caption = (post.caption || '').trim();\n  if (!caption) return ['Caption is empty.'];\n  const lines = caption.split('\\n');\n  const hook = (post.hook || lines[0]).trim();\n  const body = lines.filter((l) => !l.trim().startsWith('Sumber:')).join('\\n');\n  const sourceLine = (lines.filter((l) => l.trim().startsWith('Sumber:')).pop() || '').trim();\n  const low = caption.toLowerCase();\n  const tags = post.hashtags || [];\n\n  if (lines[0].trim() !== hook) P.push('The `hook` field must be exactly the first line of the caption.');\n  if (wordCount(hook) > CFG.HOOK_MAX_WORDS) P.push(`Hook has ${wordCount(hook)} words; max is ${CFG.HOOK_MAX_WORDS}.`);\n  const n = wordCount(body);\n  if (n > CFG.MAX_WORDS) P.push(`Caption has ${n} words (excluding hashtags and source line); max is ${CFG.MAX_WORDS}. Shorten it.`);\n  for (const m of CFG.REQUIRED) if (!low.includes(m.toLowerCase())) P.push(`Missing required element \"${m}\".`);\n  if (!/^\\s*A\\./m.test(caption) || !/^\\s*B\\./m.test(caption)) P.push('Comment trigger must have one line starting \"A.\" and one starting \"B.\".');\n  if (!caption.includes('\\n\\n')) P.push('Sections must be separated by blank lines.');\n  if (caption.includes('#')) P.push('Hashtags must be in the `hashtags` list, not inside the caption.');\n  const cta = lines.find((l) => l.trim().toLowerCase().startsWith('kalau berguna')) || '';\n  if (cta && wordCount(cta) > 25) P.push(`CTA has ${wordCount(cta)} words; max is 25.`);\n  for (const b of CFG.BANNED) if (low.includes(b)) P.push(`Banned phrase used: \"${b}\".`);\n  if ((hook.match(EMOJI_RE) || []).length > 2) P.push('Hook has more than 2 emoji.');\n  if ((caption.match(EMOJI_RE) || []).length > 12) P.push('Too many emoji overall (max 12).');\n  if (tags.length < CFG.HASHTAG_MIN || tags.length > CFG.HASHTAG_MAX) P.push(`Use ${CFG.HASHTAG_MIN}-${CFG.HASHTAG_MAX} hashtags (got ${tags.length}).`);\n  if (!tags.includes(CFG.REQUIRED_HASHTAG)) P.push(`Hashtags must include ${CFG.REQUIRED_HASHTAG}.`);\n  const src = `${story.title || ''}\\n${story.text || ''}`;\n  for (const [field, txt] of [['caption', body], ['headline', post.headline], ['subheadline', post.subheadline]]) {\n    const miss = numbersNotInSource(txt, src);\n    if (miss.length) P.push(`${field}: these numbers do not appear in the story text: [${miss.map((m) => `'${m}'`).join(', ')}]. Remove them or use the exact figure from the story.`);\n  }\n  if (sourceLine && story.published) {\n    const [y, mo, d] = story.published.split('-');\n    if (!sourceLine.includes(`${d}/${mo}/${y}`)) P.push(`Source line must contain the published date \"${d}/${mo}/${y}\".`);\n    if (story.source && !sourceLine.toLowerCase().includes(story.source.toLowerCase().split(' ')[0]))\n      P.push(`Source line must name the outlet \"${story.source}\".`);\n  }\n  if (['planned', 'proposal'].includes(status) && !NOT_FINAL_RE.test(caption))\n    P.push('This story is not final yet (planned/proposal). Say so clearly, e.g. \"masih digodok\" or \"rencananya\".');\n  if (wordCount(post.headline) > 7) P.push('headline must be max 7 words.');\n  if (wordCount(post.subheadline) > 12) P.push('subheadline must be max 12 words.');\n  for (const f of ['headline', 'subheadline', 'image_brief', 'alt_text']) if (!post[f]) P.push(`Missing field \\`${f}\\`.`);\n  return P;\n}\n\nfunction extractJson(text) {\n  text = (text || '').trim().replace(/^```(?:json)?\\s*|\\s*```$/g, '');\n  try { return JSON.parse(text); } catch (e) {\n    const s = text.indexOf('{'), t = text.lastIndexOf('}');\n    if (s !== -1 && t > s) return JSON.parse(text.slice(s, t + 1));\n    throw e;\n  }\n}\n\nfunction geminiText(resp) {\n  return ((((resp.candidates || [])[0] || {}).content || {}).parts || []).map((p) => p.text || '').join('');\n}\n\nfunction geminiBody(system, user, temperature) {\n  return {\n    systemInstruction: { parts: [{ text: system }] },\n    contents: [{ role: 'user', parts: [{ text: user }] }],\n    generationConfig: { temperature, responseMimeType: 'application/json' },\n  };\n}\n// ---- end shared helpers ----\n\nconst SELECT_PROMPT = \"ROLE\\nYou are the content editor for Rumah123, Indonesia's leading property platform.\\nEvery week you read the latest Indonesian property news and decide which stories\\nare worth turning into Instagram posts for Rumah123's audience.\\n\\nAUDIENCE YOU SERVE\\nPeople who are searching for, financing, renting or investing in property in\\nIndonesia: first-time buyers (25-35), young families, renters thinking about\\nbuying, and small investors. They want to know \\\"what does this news change for\\nme?\\\", not industry gossip.\\n\\nINPUT\\nA JSON list of news items. Each item has: id, title, source, published, text.\\n`text` is the only thing you know about the story. Do not use outside knowledge.\\n\\nTASK\\n1. Score every item from 1-5 on each criterion:\\n   - impact: does it change a decision for a buyer/renter/investor (cost,\\n     eligibility, timing, location, rules)?\\n   - freshness: is it new this week (not a recap or evergreen tip)?\\n   - fact_richness: does `text` contain concrete, checkable facts (dates,\\n     amounts, rules, who is eligible)?\\n   - brand_safety: 5 = safe; 1 = disaster, crime, lawsuit, political fight,\\n     a single developer's or bank's sales promo, or anything that would make\\n     Rumah123 look like it is advertising a third party.\\n2. Reject any item with brand_safety <= 2 or fact_richness <= 2.\\n3. Pick exactly {k} items with the highest total score. They must cover\\n   DIFFERENT topics (two stories about the same policy count as one topic;\\n   keep the more factual one).\\n4. For each pick, choose the audience it matters most to and a post angle:\\n   the one practical takeaway that audience gets from the story.\\n5. Extract key_facts: 3-5 short facts copied from `text`. Every number, date,\\n   percentage and name in a key fact must appear in `text` exactly as written.\\n   If the text says a policy is planned, proposed or still being discussed,\\n   the key fact must say so.\\n\\nOUTPUT\\nReturn only JSON, no markdown fences:\\n{\\n  \\\"picks\\\": [\\n    {\\n      \\\"id\\\": \\\"<item id>\\\",\\n      \\\"audience\\\": \\\"<one specific audience>\\\",\\n      \\\"angle\\\": \\\"<one sentence: the practical takeaway for that audience>\\\",\\n      \\\"status\\\": \\\"<final | planned | proposal | event>\\\",\\n      \\\"key_facts\\\": [\\\"...\\\", \\\"...\\\"],\\n      \\\"scores\\\": {\\\"impact\\\": 0, \\\"freshness\\\": 0, \\\"fact_richness\\\": 0, \\\"brand_safety\\\": 0},\\n      \\\"why\\\": \\\"<one sentence>\\\"\\n    }\\n  ],\\n  \\\"rejected\\\": [{\\\"id\\\": \\\"<item id>\\\", \\\"reason\\\": \\\"<short reason>\\\"}]\\n}\\n\";\nconst WRITE_PROMPT = \"ROLE\\nYou are the senior social media copywriter for Rumah123, Indonesia's leading\\nproperty platform. Brand voice: professional, trustworthy, relatable, like a\\nsmart friend who knows property very well. Warm, witty, never pushy, never\\nfear-mongering, never salesy.\\n\\nTASK\\nTurn ONE property news story into ONE Instagram post (feed image + caption) in\\ncasual-but-credible Bahasa Indonesia (\\\"kamu\\\" style, natural everyday phrasing,\\nno stiff formal language, no forced slang, no corporate buzzwords like\\n\\\"solusi\\\", \\\"optimalkan\\\", \\\"wujudkan\\\").\\n\\nINPUT\\n- story: title, source, published date, text\\n- audience: who this post is for\\n- angle: the practical takeaway for that audience\\n- status: final | planned | proposal | event\\n- key_facts: facts already extracted from the story\\n\\nFACT RULES (most important - a wrong fact is worse than a boring post)\\n- Use ONLY facts in `story.text` / `key_facts`. No outside knowledge.\\n- Every number, percentage, date, amount and proper name you write must appear\\n  in the story exactly as written there. If you are not sure, leave it out.\\n- If status is \\\"planned\\\" or \\\"proposal\\\", say clearly that it is not final yet\\n  (e.g. \\\"masih digodok\\\", \\\"rencananya\\\", \\\"belum final\\\").\\n- Never promise approval, prices, or returns. Never say \\\"pasti\\\", \\\"dijamin\\\",\\n  \\\"100%\\\", \\\"auto ACC\\\".\\n- Do not advertise a specific bank, developer or project. If the story is about\\n  one, focus on the takeaway that applies to everyone.\\n\\nCAPTION STRUCTURE (blank line between every section)\\n1. HOOK: first line only, max 12 words, clear in 2 seconds, makes the audience\\n   think \\\"ini aku banget\\\". Self-roast, plot twist, or specific everyday scene.\\n   No clickbait: the body must deliver what the hook promises. 1 emoji.\\n2. WHAT HAPPENED: 1-2 sentences, the news in plain words, with the key fact(s).\\n3. WHAT IT MEANS FOR YOU: 2-4 short emoji bullets, each a concrete takeaway or\\n   question to check, max 10 words each.\\n4. \\\"Catatan:\\\" line: status of the news + \\\"cek detail resminya sebelum\\n   mengambil keputusan\\\" (or equivalent). No emoji.\\n5. COMMENT TRIGGER: forced-choice A vs B about a real decision the audience\\n   makes on this topic. One natural question, then \\\"A.\\\" and \\\"B.\\\" lines with\\n   short memorable team names, same sentence structure, equal strength, no\\n   fear or time pressure. End with \\\"Jawab A atau B\\\" + ask for their reason.\\n   1 emoji. Forbidden: \\\"Komen di bawah ya!\\\", \\\"Menurut kamu gimana?\\\", \\\"Setuju?\\\"\\n6. CTA: one soft sentence starting with \\\"Kalau berguna\\\", max 25 words,\\n   combining save / share to a friend / one relevant Rumah123 action (cari\\n   properti, simulasi KPR, or baca panduan) each with a tiny benefit. 1 emoji.\\n7. SOURCE line: \\\"Sumber: <source>, <published date in dd/mm/yyyy>\\\".\\n\\nCONSTRAINTS\\n- Max 160 words excluding hashtags and the source line (aim for 120-150).\\n- 5-6 relevant hashtags on the last line, including #Rumah123.\\n- Do not invent statistics, quotes or names.\\n\\nIMAGE (the feed visual a designer or an image model will produce)\\n- headline: max 7 words, Bahasa Indonesia, readable on a phone thumbnail.\\n- subheadline: max 12 words, one key fact from the story.\\n- image_brief: one English sentence describing a photo/illustration with no\\n  text, no logos, no real people's faces.\\n- alt_text: one Bahasa Indonesia sentence describing the image for\\n  accessibility.\\n\\nPRIVATE WORKFLOW (do not show)\\nDraft 3 hooks with different angles, pick the one that is most specific to\\nthis story and most true to the facts. Write the caption. Then check every\\nnumber in your caption against the story text and remove any that are not\\nthere.\\n\\nOUTPUT\\nReturn only JSON, no markdown fences:\\n{\\n  \\\"hook\\\": \\\"<first line of caption>\\\",\\n  \\\"caption\\\": \\\"<full caption including hook, sections, source line; WITHOUT hashtags>\\\",\\n  \\\"hashtags\\\": [\\\"#Rumah123\\\", \\\"...\\\"],\\n  \\\"headline\\\": \\\"...\\\",\\n  \\\"subheadline\\\": \\\"...\\\",\\n  \\\"image_brief\\\": \\\"...\\\",\\n  \\\"alt_text\\\": \\\"...\\\",\\n  \\\"facts_used\\\": [\\\"<each fact you used, copied from the story>\\\"]\\n}\\n\";\nconst FIX_PROMPT = \"You wrote an Instagram post for Rumah123, but an automatic checker rejected it.\\n\\nFix ONLY the problems listed below. Keep everything else (voice, structure,\\nhook idea) the same unless a problem requires changing it. If a problem says\\na number is not in the source, remove that number or replace it with one that\\nappears in the story text exactly as written.\\n\\nPROBLEMS\\n{problems}\\n\\nSTORY (the only allowed source of facts)\\n{story}\\n\\nYOUR PREVIOUS POST (JSON)\\n{previous}\\n\\nReturn the corrected post as JSON with the same keys, no markdown fences.\\n\";\n\n// Mode: run once for each item. Input: Gemini response for the repair round.\nconst prev = $('Validate post').item.json;\nlet post, problems;\ntry {\n  post = extractJson(geminiText($json));\n  problems = validatePost(post, prev.story, prev.pick.status);\n} catch (e) {\n  post = prev.post; problems = ['Repair round did not return valid JSON: ' + e.message];\n}\nreturn { json: { story: prev.story, pick: prev.pick, post, problems, valid: problems.length === 0, attempts: 2 } };\n",
+        "mode": "runOnceForEachItem"
+      },
+      "name": "Re-validate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2240,
+        440
+      ],
+      "id": "node-12"
+    },
+    {
+      "parameters": {},
+      "name": "Merge results",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        2460,
+        300
+      ],
+      "id": "node-13"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ---- shared helpers (injected at the top of every Code node by scripts/build_n8n.py) ----\n// JS port of src/ig_generator/validate.py. Keep the two in sync; tests/test_n8n_parity.py checks it.\nconst CFG = {\n  MAX_WORDS: 160, HOOK_MAX_WORDS: 12, HASHTAG_MIN: 5, HASHTAG_MAX: 6, REQUIRED_HASHTAG: '#Rumah123',\n  BANNED: ['komen di bawah ya', 'menurut kamu gimana', 'setuju?', 'dijamin', 'pasti acc', 'auto acc', '100%',\n    'solusi', 'optimalkan', 'wujudkan', 'biaya tersembunyi', 'hidden cost', 'jangan sampai menyesal', 'buruan'],\n  REQUIRED: ['Catatan:', 'Jawab A atau B', 'Kalau berguna', 'Sumber:'],\n  KEYWORDS: ['kpr', 'properti', 'rumah', 'perumahan', 'apartemen', 'hunian', 'rusun', 'flpp', 'tapera', 'bphtb',\n    'ppn dtp', 'developer', 'pengembang', 'sewa', 'kontrakan', 'tanah', 'suku bunga', 'uang muka', 'dp 0'],\n  BLOCKLIST: ['tewas', 'meninggal', 'korban', 'kebakaran', 'banjir', 'longsor', 'gempa', 'pembunuhan', 'korupsi',\n    'tersangka', 'ditangkap', 'penipuan', 'sengketa'],\n};\nconst NUM_RE = /(?<![A-Za-z0-9])\\d+(?:[.,]\\d+)*(?![A-Za-z0-9])/g;\nconst RP_RE = /\\bRp\\.?(?=\\d)/gi;\nconst EMOJI_RE = /[\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}\\u{1F000}-\\u{1F2FF}\\u{2B00}-\\u{2BFF}]/gu;\nconst NOT_FINAL_RE = /\\b(rencana\\w*|digodok|menggodok|belum final|usulan|wacana|dibahas|pembahasan|akan|masih disusun|belum berlaku)\\b/i;\n\nconst wordCount = (t) => ((t || '').match(/[\\w#@%/.,'-]+/g) || []).length;\nconst numVariants = (n) => new Set([n, n.replace(/,/g, '.'), n.replace(/\\./g, ','), n.replace(/[.,]/g, '')]);\n\nfunction numbersNotInSource(text, source) {\n  text = (text || '').replace(RP_RE, 'Rp '); source = (source || '').replace(RP_RE, 'Rp ');\n  const src = new Set();\n  for (const n of source.match(NUM_RE) || []) for (const v of numVariants(n)) src.add(v);\n  const missing = new Set();\n  for (const n of text.match(NUM_RE) || []) if (![...numVariants(n)].some((v) => src.has(v))) missing.add(n);\n  return [...missing].sort();\n}\n\nfunction validatePost(post, story, status) {\n  const P = [];\n  const caption = (post.caption || '').trim();\n  if (!caption) return ['Caption is empty.'];\n  const lines = caption.split('\\n');\n  const hook = (post.hook || lines[0]).trim();\n  const body = lines.filter((l) => !l.trim().startsWith('Sumber:')).join('\\n');\n  const sourceLine = (lines.filter((l) => l.trim().startsWith('Sumber:')).pop() || '').trim();\n  const low = caption.toLowerCase();\n  const tags = post.hashtags || [];\n\n  if (lines[0].trim() !== hook) P.push('The `hook` field must be exactly the first line of the caption.');\n  if (wordCount(hook) > CFG.HOOK_MAX_WORDS) P.push(`Hook has ${wordCount(hook)} words; max is ${CFG.HOOK_MAX_WORDS}.`);\n  const n = wordCount(body);\n  if (n > CFG.MAX_WORDS) P.push(`Caption has ${n} words (excluding hashtags and source line); max is ${CFG.MAX_WORDS}. Shorten it.`);\n  for (const m of CFG.REQUIRED) if (!low.includes(m.toLowerCase())) P.push(`Missing required element \"${m}\".`);\n  if (!/^\\s*A\\./m.test(caption) || !/^\\s*B\\./m.test(caption)) P.push('Comment trigger must have one line starting \"A.\" and one starting \"B.\".');\n  if (!caption.includes('\\n\\n')) P.push('Sections must be separated by blank lines.');\n  if (caption.includes('#')) P.push('Hashtags must be in the `hashtags` list, not inside the caption.');\n  const cta = lines.find((l) => l.trim().toLowerCase().startsWith('kalau berguna')) || '';\n  if (cta && wordCount(cta) > 25) P.push(`CTA has ${wordCount(cta)} words; max is 25.`);\n  for (const b of CFG.BANNED) if (low.includes(b)) P.push(`Banned phrase used: \"${b}\".`);\n  if ((hook.match(EMOJI_RE) || []).length > 2) P.push('Hook has more than 2 emoji.');\n  if ((caption.match(EMOJI_RE) || []).length > 12) P.push('Too many emoji overall (max 12).');\n  if (tags.length < CFG.HASHTAG_MIN || tags.length > CFG.HASHTAG_MAX) P.push(`Use ${CFG.HASHTAG_MIN}-${CFG.HASHTAG_MAX} hashtags (got ${tags.length}).`);\n  if (!tags.includes(CFG.REQUIRED_HASHTAG)) P.push(`Hashtags must include ${CFG.REQUIRED_HASHTAG}.`);\n  const src = `${story.title || ''}\\n${story.text || ''}`;\n  for (const [field, txt] of [['caption', body], ['headline', post.headline], ['subheadline', post.subheadline]]) {\n    const miss = numbersNotInSource(txt, src);\n    if (miss.length) P.push(`${field}: these numbers do not appear in the story text: [${miss.map((m) => `'${m}'`).join(', ')}]. Remove them or use the exact figure from the story.`);\n  }\n  if (sourceLine && story.published) {\n    const [y, mo, d] = story.published.split('-');\n    if (!sourceLine.includes(`${d}/${mo}/${y}`)) P.push(`Source line must contain the published date \"${d}/${mo}/${y}\".`);\n    if (story.source && !sourceLine.toLowerCase().includes(story.source.toLowerCase().split(' ')[0]))\n      P.push(`Source line must name the outlet \"${story.source}\".`);\n  }\n  if (['planned', 'proposal'].includes(status) && !NOT_FINAL_RE.test(caption))\n    P.push('This story is not final yet (planned/proposal). Say so clearly, e.g. \"masih digodok\" or \"rencananya\".');\n  if (wordCount(post.headline) > 7) P.push('headline must be max 7 words.');\n  if (wordCount(post.subheadline) > 12) P.push('subheadline must be max 12 words.');\n  for (const f of ['headline', 'subheadline', 'image_brief', 'alt_text']) if (!post[f]) P.push(`Missing field \\`${f}\\`.`);\n  return P;\n}\n\nfunction extractJson(text) {\n  text = (text || '').trim().replace(/^```(?:json)?\\s*|\\s*```$/g, '');\n  try { return JSON.parse(text); } catch (e) {\n    const s = text.indexOf('{'), t = text.lastIndexOf('}');\n    if (s !== -1 && t > s) return JSON.parse(text.slice(s, t + 1));\n    throw e;\n  }\n}\n\nfunction geminiText(resp) {\n  return ((((resp.candidates || [])[0] || {}).content || {}).parts || []).map((p) => p.text || '').join('');\n}\n\nfunction geminiBody(system, user, temperature) {\n  return {\n    systemInstruction: { parts: [{ text: system }] },\n    contents: [{ role: 'user', parts: [{ text: user }] }],\n    generationConfig: { temperature, responseMimeType: 'application/json' },\n  };\n}\n// ---- end shared helpers ----\n\nconst SELECT_PROMPT = \"ROLE\\nYou are the content editor for Rumah123, Indonesia's leading property platform.\\nEvery week you read the latest Indonesian property news and decide which stories\\nare worth turning into Instagram posts for Rumah123's audience.\\n\\nAUDIENCE YOU SERVE\\nPeople who are searching for, financing, renting or investing in property in\\nIndonesia: first-time buyers (25-35), young families, renters thinking about\\nbuying, and small investors. They want to know \\\"what does this news change for\\nme?\\\", not industry gossip.\\n\\nINPUT\\nA JSON list of news items. Each item has: id, title, source, published, text.\\n`text` is the only thing you know about the story. Do not use outside knowledge.\\n\\nTASK\\n1. Score every item from 1-5 on each criterion:\\n   - impact: does it change a decision for a buyer/renter/investor (cost,\\n     eligibility, timing, location, rules)?\\n   - freshness: is it new this week (not a recap or evergreen tip)?\\n   - fact_richness: does `text` contain concrete, checkable facts (dates,\\n     amounts, rules, who is eligible)?\\n   - brand_safety: 5 = safe; 1 = disaster, crime, lawsuit, political fight,\\n     a single developer's or bank's sales promo, or anything that would make\\n     Rumah123 look like it is advertising a third party.\\n2. Reject any item with brand_safety <= 2 or fact_richness <= 2.\\n3. Pick exactly {k} items with the highest total score. They must cover\\n   DIFFERENT topics (two stories about the same policy count as one topic;\\n   keep the more factual one).\\n4. For each pick, choose the audience it matters most to and a post angle:\\n   the one practical takeaway that audience gets from the story.\\n5. Extract key_facts: 3-5 short facts copied from `text`. Every number, date,\\n   percentage and name in a key fact must appear in `text` exactly as written.\\n   If the text says a policy is planned, proposed or still being discussed,\\n   the key fact must say so.\\n\\nOUTPUT\\nReturn only JSON, no markdown fences:\\n{\\n  \\\"picks\\\": [\\n    {\\n      \\\"id\\\": \\\"<item id>\\\",\\n      \\\"audience\\\": \\\"<one specific audience>\\\",\\n      \\\"angle\\\": \\\"<one sentence: the practical takeaway for that audience>\\\",\\n      \\\"status\\\": \\\"<final | planned | proposal | event>\\\",\\n      \\\"key_facts\\\": [\\\"...\\\", \\\"...\\\"],\\n      \\\"scores\\\": {\\\"impact\\\": 0, \\\"freshness\\\": 0, \\\"fact_richness\\\": 0, \\\"brand_safety\\\": 0},\\n      \\\"why\\\": \\\"<one sentence>\\\"\\n    }\\n  ],\\n  \\\"rejected\\\": [{\\\"id\\\": \\\"<item id>\\\", \\\"reason\\\": \\\"<short reason>\\\"}]\\n}\\n\";\nconst WRITE_PROMPT = \"ROLE\\nYou are the senior social media copywriter for Rumah123, Indonesia's leading\\nproperty platform. Brand voice: professional, trustworthy, relatable, like a\\nsmart friend who knows property very well. Warm, witty, never pushy, never\\nfear-mongering, never salesy.\\n\\nTASK\\nTurn ONE property news story into ONE Instagram post (feed image + caption) in\\ncasual-but-credible Bahasa Indonesia (\\\"kamu\\\" style, natural everyday phrasing,\\nno stiff formal language, no forced slang, no corporate buzzwords like\\n\\\"solusi\\\", \\\"optimalkan\\\", \\\"wujudkan\\\").\\n\\nINPUT\\n- story: title, source, published date, text\\n- audience: who this post is for\\n- angle: the practical takeaway for that audience\\n- status: final | planned | proposal | event\\n- key_facts: facts already extracted from the story\\n\\nFACT RULES (most important - a wrong fact is worse than a boring post)\\n- Use ONLY facts in `story.text` / `key_facts`. No outside knowledge.\\n- Every number, percentage, date, amount and proper name you write must appear\\n  in the story exactly as written there. If you are not sure, leave it out.\\n- If status is \\\"planned\\\" or \\\"proposal\\\", say clearly that it is not final yet\\n  (e.g. \\\"masih digodok\\\", \\\"rencananya\\\", \\\"belum final\\\").\\n- Never promise approval, prices, or returns. Never say \\\"pasti\\\", \\\"dijamin\\\",\\n  \\\"100%\\\", \\\"auto ACC\\\".\\n- Do not advertise a specific bank, developer or project. If the story is about\\n  one, focus on the takeaway that applies to everyone.\\n\\nCAPTION STRUCTURE (blank line between every section)\\n1. HOOK: first line only, max 12 words, clear in 2 seconds, makes the audience\\n   think \\\"ini aku banget\\\". Self-roast, plot twist, or specific everyday scene.\\n   No clickbait: the body must deliver what the hook promises. 1 emoji.\\n2. WHAT HAPPENED: 1-2 sentences, the news in plain words, with the key fact(s).\\n3. WHAT IT MEANS FOR YOU: 2-4 short emoji bullets, each a concrete takeaway or\\n   question to check, max 10 words each.\\n4. \\\"Catatan:\\\" line: status of the news + \\\"cek detail resminya sebelum\\n   mengambil keputusan\\\" (or equivalent). No emoji.\\n5. COMMENT TRIGGER: forced-choice A vs B about a real decision the audience\\n   makes on this topic. One natural question, then \\\"A.\\\" and \\\"B.\\\" lines with\\n   short memorable team names, same sentence structure, equal strength, no\\n   fear or time pressure. End with \\\"Jawab A atau B\\\" + ask for their reason.\\n   1 emoji. Forbidden: \\\"Komen di bawah ya!\\\", \\\"Menurut kamu gimana?\\\", \\\"Setuju?\\\"\\n6. CTA: one soft sentence starting with \\\"Kalau berguna\\\", max 25 words,\\n   combining save / share to a friend / one relevant Rumah123 action (cari\\n   properti, simulasi KPR, or baca panduan) each with a tiny benefit. 1 emoji.\\n7. SOURCE line: \\\"Sumber: <source>, <published date in dd/mm/yyyy>\\\".\\n\\nCONSTRAINTS\\n- Max 160 words excluding hashtags and the source line (aim for 120-150).\\n- 5-6 relevant hashtags on the last line, including #Rumah123.\\n- Do not invent statistics, quotes or names.\\n\\nIMAGE (the feed visual a designer or an image model will produce)\\n- headline: max 7 words, Bahasa Indonesia, readable on a phone thumbnail.\\n- subheadline: max 12 words, one key fact from the story.\\n- image_brief: one English sentence describing a photo/illustration with no\\n  text, no logos, no real people's faces.\\n- alt_text: one Bahasa Indonesia sentence describing the image for\\n  accessibility.\\n\\nPRIVATE WORKFLOW (do not show)\\nDraft 3 hooks with different angles, pick the one that is most specific to\\nthis story and most true to the facts. Write the caption. Then check every\\nnumber in your caption against the story text and remove any that are not\\nthere.\\n\\nOUTPUT\\nReturn only JSON, no markdown fences:\\n{\\n  \\\"hook\\\": \\\"<first line of caption>\\\",\\n  \\\"caption\\\": \\\"<full caption including hook, sections, source line; WITHOUT hashtags>\\\",\\n  \\\"hashtags\\\": [\\\"#Rumah123\\\", \\\"...\\\"],\\n  \\\"headline\\\": \\\"...\\\",\\n  \\\"subheadline\\\": \\\"...\\\",\\n  \\\"image_brief\\\": \\\"...\\\",\\n  \\\"alt_text\\\": \\\"...\\\",\\n  \\\"facts_used\\\": [\\\"<each fact you used, copied from the story>\\\"]\\n}\\n\";\nconst FIX_PROMPT = \"You wrote an Instagram post for Rumah123, but an automatic checker rejected it.\\n\\nFix ONLY the problems listed below. Keep everything else (voice, structure,\\nhook idea) the same unless a problem requires changing it. If a problem says\\na number is not in the source, remove that number or replace it with one that\\nappears in the story text exactly as written.\\n\\nPROBLEMS\\n{problems}\\n\\nSTORY (the only allowed source of facts)\\n{story}\\n\\nYOUR PREVIOUS POST (JSON)\\n{previous}\\n\\nReturn the corrected post as JSON with the same keys, no markdown fences.\\n\";\n\n// Mode: run once for each item. Flattens a post into one row of the content-calendar sheet.\nconst { story, pick, post, problems, valid, attempts } = $json;\nreturn { json: {\n  week: (() => { const d = new Date(); d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));\n    const y = new Date(Date.UTC(d.getUTCFullYear(), 0, 1)); return `${d.getUTCFullYear()}-W${String(Math.ceil(((d - y) / 864e5 + 1) / 7)).padStart(2, '0')}`; })(),\n  status: valid ? 'Ready for review' : 'Needs human review',\n  audience: pick.audience,\n  angle: pick.angle,\n  headline: post.headline || '',\n  subheadline: post.subheadline || '',\n  caption: post.caption || '',\n  hashtags: (post.hashtags || []).join(' '),\n  image_brief: post.image_brief || '',\n  alt_text: post.alt_text || '',\n  story_title: story.title,\n  story_link: story.link,\n  story_source: `${story.source}, ${story.published}`,\n  checks: valid ? `passed (${attempts} attempt/s)` : problems.join(' | '),\n} };\n",
+        "mode": "runOnceForEachItem"
+      },
+      "name": "Format calendar row",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2680,
+        300
+      ],
+      "id": "node-14"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Content Calendar"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "name": "Append to content calendar",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2900,
+        300
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets"
+        }
+      },
+      "id": "node-15"
+    },
+    {
+      "parameters": {
+        "content": "## Rumah123 Weekly IG Post Generator\nSame logic as the Python version in this repo (src/ig_generator). Prompts are injected from prompts/*.md by scripts/build_n8n.py.\n\n1. 3 RSS feeds -> filter (keywords, blocklist, 7-day window, dedupe)\n2. Gemini picks 3 stories + extracts key facts (temp 0.2)\n3. Gemini writes each post (temp 0.8)\n4. Code validator: every number must exist in the source, word/hashtag limits, banned phrases, 'not final' labelling\n5. Failed? one repair round with the exact problems -> re-validate\n6. Append to Google Sheet as 'Ready for review' / 'Needs human review'. A human approves before posting.\n\nSetup: create a Header Auth credential (name x-goog-api-key, value = your Gemini key) and a Google Sheets credential, set the Sheet ID.",
+        "height": 420,
+        "width": 520
+      },
+      "name": "README",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -320
+      ],
+      "id": "node-16"
+    }
+  ],
+  "connections": {
+    "Every Monday 08:00 WIB": {
+      "main": [
+        [
+          {
+            "node": "RSS: Google News (KPR/properti)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS: Google News (harga/pasar)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS: ANTARA Ekonomi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS: Google News (KPR/properti)": {
+      "main": [
+        [
+          {
+            "node": "Merge feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS: Google News (harga/pasar)": {
+      "main": [
+        [
+          {
+            "node": "Merge feeds",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "RSS: ANTARA Ekonomi": {
+      "main": [
+        [
+          {
+            "node": "Merge feeds",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Merge feeds": {
+      "main": [
+        [
+          {
+            "node": "Filter, dedupe & build selection prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter, dedupe & build selection prompt": {
+      "main": [
+        [
+          {
+            "node": "Gemini: pick 3 stories",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini: pick 3 stories": {
+      "main": [
+        [
+          {
+            "node": "Parse picks & build write prompts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse picks & build write prompts": {
+      "main": [
+        [
+          {
+            "node": "Gemini: write post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini: write post": {
+      "main": [
+        [
+          {
+            "node": "Validate post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate post": {
+      "main": [
+        [
+          {
+            "node": "Passed checks?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Passed checks?": {
+      "main": [
+        [
+          {
+            "node": "Merge results",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gemini: fix post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini: fix post": {
+      "main": [
+        [
+          {
+            "node": "Re-validate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Re-validate": {
+      "main": [
+        [
+          {
+            "node": "Merge results",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge results": {
+      "main": [
+        [
+          {
+            "node": "Format calendar row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format calendar row": {
+      "main": [
+        [
+          {
+            "node": "Append to content calendar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Jakarta"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

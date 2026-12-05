@@ -1,0 +1,3 @@
+# The pipeline itself is standard-library only.
+# Pillow is optional: it renders the 1080x1350 feed cards. Without it you still get captions + JSON.
+Pillow>=10

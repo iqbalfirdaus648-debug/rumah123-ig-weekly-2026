@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "week": "2026-W49",
+    "generated_at": "2026-12-05 18:01 UTC",
+    "provider": "replay",
+    "model": "claude-opus-5-5 (responses written in the build session, replayed)",
+    "note": "These captions were written by Claude (claude-opus-5-5) during the build session, following prompts/select_news.md and prompts/write_post.md exactly, against the saved news snapshot tests/fixtures/news_2026-W49.xml. They are replayed through the real pipeline (filter, grounding check, validator, renderer) with `--provider replay`. Live Gemini runs land in outputs/<week>/.",
+    "candidates": 5,
+    "llm_calls": 4
+  },
+  "posts": [
+    {
+      "post": {
+        "hook": "Gaji kegedean buat rumah subsidi, kekecilan buat KPR komersial? 🫠",
+        "caption": "Gaji kegedean buat rumah subsidi, kekecilan buat KPR komersial? 🫠\n\nTenang, kamu sedang dipikirkan. Pemerintah lagi menggodok skema KPR khusus kelas menengah untuk pekerja tetap, dengan batas gaji Rp 20 juta (single) dan Rp 25 juta (sudah berpasangan) 🏠\n\n📌 Bunga 6 persen untuk rumah tapak, 7 persen untuk rusun\n📌 Tenor 30 tahun, fasilitasnya selama 15 tahun\n📌 Setelah itu, bunga mengikuti pasar\n📌 Mulai cek: gajimu masuk batasnya atau belum?\n\nCatatan: skema ini masih digodok dan belum final. Pantau pengumuman resminya sebelum mengambil keputusan.\n\nKalau skema ini jadi, kamu pilih yang mana?\nA. Tim Tapak: rela agak jauh, asal punya halaman sendiri.\nB. Tim Rusun: rela tanpa halaman, asal dekat ke mana-mana.\nJawab A atau B, ceritakan alasanmu di komentar 👇\n\nKalau berguna, simpan buat pantau kabarnya, kirim ke teman yang gajinya \"nanggung\", dan cek simulasi KPR di Rumah123 biar tahu kisaran cicilanmu ✨\n\nSumber: detikProperti, 03/12/2026",
+        "hashtags": [
+          "#Rumah123",
+          "#KPR",
+          "#KelasMenengah",
+          "#BeliRumahPertama",
+          "#InfoProperti",
+          "#RumahPertama"
+        ],
+        "headline": "KPR kelas menengah sedang digodok",
+        "subheadline": "Batas gaji Rp 20 juta single, Rp 25 juta berpasangan",
+        "image_brief": "Illustrated young office worker standing on a path that splits toward a landed house and an apartment tower at golden hour, no text, no logos.",
+        "alt_text": "Ilustrasi pekerja muda berdiri di persimpangan jalan menuju rumah tapak dan gedung rusun saat senja.",
+        "facts_used": [
+          "Pemerintah sedang menggodok skema KPR untuk segmen kelas menengah.",
+          "Batas maksimal gaji Rp 20 juta untuk yang single dan Rp 25 juta yang sudah berpasangan.",
+          "Bunga 6 persen untuk rumah tapak dan bunga 7 persen untuk rumah susun (rusun).",
+          "Tenor 30 tahun, masa pemberian fasilitas selama 15 tahun, setelah itu bunga mengikuti pasar."
+        ]
+      },
+      "story": {
+        "id": "4ddf9aeee9",
+        "title": "Gaji 20 Juta Masih Cocok Dapat KPR buat Kelas Menengah?",
+        "source": "detikProperti",
+        "published": "2026-12-03",
+        "link": "https://detik.com/properti/berita/d-8782443/gaji-20-juta-masih-cocok-dapat-kpr-buat-kelas-menengah",
+        "text": "Pemerintah sedang menggodok skema kredit pemilikan rumah (KPR) untuk segmen kelas menengah. Pekerja tetap yang bisa mengakses skema tersebut memiliki batas maksimal gaji Rp 20 juta untuk yang single dan Rp 25 juta yang sudah berpasangan. Mereka akan mendapatkan fasilitas bunga 6 persen untuk pembelian rumah tapak dan bunga 7 persen untuk pembelian rumah susun (rusun). Tenornya selama 30 tahun serta masa pemberian fasilitas selama 15 tahun. Setelah itu, pembiayaan diharapkan menuju mekanisme secondary mortgage dengan bunga mengikuti pasar."
+      },
+      "pick": {
+        "id": "4ddf9aeee9",
+        "audience": "Pekerja tetap usia 25-35 dengan gaji Rp 10-25 juta yang merasa 'nanggung'",
+        "angle": "Ada skema KPR yang sedang disiapkan khusus untuk gaji yang terlalu besar buat subsidi tapi berat di KPR komersial.",
+        "status": "proposal",
+        "key_facts": [
+          "Pemerintah sedang menggodok skema KPR untuk segmen kelas menengah.",
+          "Batas maksimal gaji Rp 20 juta untuk yang single dan Rp 25 juta yang sudah berpasangan.",
+          "Bunga 6 persen untuk rumah tapak dan bunga 7 persen untuk rumah susun (rusun).",
+          "Tenor 30 tahun, masa pemberian fasilitas selama 15 tahun, setelah itu bunga mengikuti pasar."
+        ],
+        "scores": {
+          "impact": 5,
+          "freshness": 5,
+          "fact_richness": 5,
+          "brand_safety": 5
+        },
+        "why": "Directly changes eligibility and monthly cost for a large, underserved segment of Rumah123 users."
+      },
+      "valid": true,
+      "problems": [],
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "problems": []
+        }
+      ]
+    },
+    {
+      "post": {
+        "hook": "DP 0% diperpanjang. Tapi \"DP nol\" bukan berarti modal nol 😅",
+        "caption": "DP 0% diperpanjang. Tapi \"DP nol\" bukan berarti modal nol 😅\n\nKebijakan uang muka 0% untuk KPR diperpanjang sampai akhir 2027. Jadi peluang beli rumah tanpa DP masih terbuka lebih lama 🗓️\n\n💡 Cek: bank pilihanmu ikut kasih DP 0% atau tidak\n💡 Hitung: tanpa DP, pinjaman dan cicilan ikut lebih besar\n💡 Tanya: biaya akad di luar DP, termasuk asuransi\n\nCatatan: ketentuan bisa beda tiap bank, cek detail resminya sebelum mengambil keputusan.\n\nKalau bisa DP 0%, kamu pilih yang mana?\nA. Tim Nol Persen: tanpa DP, tabungan dipakai buat biaya akad.\nB. Tim Tetap DP: bayar DP, cicilan bulanan jadi lebih ringan.\nJawab A atau B, ceritakan alasanmu di komentar 🤔\n\nKalau berguna, simpan sebagai pengingat, kirim ke teman yang lagi nabung DP, dan coba simulasi KPR Rumah123 biar kebayang cicilannya ✨\n\nSumber: investortrust.id, 04/12/2026",
+        "hashtags": [
+          "#Rumah123",
+          "#KPR",
+          "#DP0Persen",
+          "#BeliRumahPertama",
+          "#TipsKPR"
+        ],
+        "headline": "DP 0% KPR diperpanjang",
+        "subheadline": "Berlaku sampai akhir 2027, cek ketentuan bankmu",
+        "image_brief": "Warm flat illustration of a young couple holding a single house key above an empty piggy bank on a wooden table, no text, no logos.",
+        "alt_text": "Ilustrasi pasangan muda memegang kunci rumah di atas celengan kosong.",
+        "facts_used": [
+          "Kebijakan DP 0% untuk KPR diperpanjang hingga akhir 2027.",
+          "Perpanjangan ini berpotensi mendorong asuransi properti dan asuransi jiwa kredit."
+        ]
+      },
+      "story": {
+        "id": "335ce36140",
+        "title": "Kebijakan DP 0% KPR Diperpanjang, Asuransi Properti Punya Peluang Bangkit",
+        "source": "investortrust.id",
+        "published": "2026-12-04",
+        "link": "https://investortrust.id/financial/124606/kebijakan-dp-0-kpr-diperpanjang-asuransi-properti-punya-peluang-bangkit",
+        "text": "Perpanjangan kebijakan uang muka atau down payment (DP) 0% untuk kredit pemilikan rumah (KPR) hingga akhir 2027 berpotensi menjadi angin segar bagi industri asuransi, khususnya asuransi properti dan asuransi jiwa kredit. OJK mencatat pendapatan premi asuransi properti mencapai Rp30,02 triliun per September 2026."
+      },
+      "pick": {
+        "id": "335ce36140",
+        "audience": "Pembeli rumah pertama yang belum punya tabungan DP",
+        "angle": "DP 0% masih ada sampai akhir 2027, tapi DP nol tidak sama dengan modal nol.",
+        "status": "final",
+        "key_facts": [
+          "Kebijakan DP 0% untuk KPR diperpanjang hingga akhir 2027.",
+          "Perpanjangan ini berpotensi mendorong asuransi properti dan asuransi jiwa kredit."
+        ],
+        "scores": {
+          "impact": 5,
+          "freshness": 5,
+          "fact_richness": 3,
+          "brand_safety": 5
+        },
+        "why": "A rule that affects every KPR buyer, with a natural link to costs beyond the down payment."
+      },
+      "valid": true,
+      "problems": [],
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "problems": []
+        }
+      ]
+    },
+    {
+      "post": {
+        "hook": "Rumah subsidimu belum akad? Akhir Desember bakal ramai 👀",
+        "caption": "Rumah subsidimu belum akad? Akhir Desember bakal ramai 👀\n\nKementerian PKP berencana menggelar akad massal rumah subsidi skala nasional di Kabupaten Malang, Jawa Timur, pada 22 atau 23 Desember 2026. Per 27 November 2026, realisasi KPR FLPP sudah 217.291 unit dari target 350.000 unit 📊\n\n✅ Realisasi tahun ini belum menyentuh target\n✅ Cek status pengajuanmu ke bank penyalur\n✅ Siapkan dokumen dan biaya akad dari sekarang\n\nCatatan: tanggal akad massal masih rencana. Cek info resmi dari bank atau pengembang sebelum mengambil keputusan.\n\nKalau beli rumah subsidi, kamu pilih yang mana?\nA. Tim Lokasi: rela rumah lebih kecil, asal dekat tempat kerja.\nB. Tim Luas: rela lokasi lebih jauh, asal ruangnya lega.\nJawab A atau B, ceritakan alasanmu di komentar 🏡\n\nKalau berguna, simpan buat cek ulang jadwalnya, kirim ke teman yang lagi ajukan FLPP, dan cari properti di Rumah123 biar punya pembanding ✨\n\nSumber: Bisnis.com, 30/11/2026",
+        "hashtags": [
+          "#Rumah123",
+          "#RumahSubsidi",
+          "#KPRFLPP",
+          "#AkadMassal",
+          "#BeliRumahPertama"
+        ],
+        "headline": "Akad massal rumah subsidi akhir Desember",
+        "subheadline": "Rencananya 22 atau 23 Desember 2026 di Kabupaten Malang",
+        "image_brief": "Illustrated row of small new subsidised houses with families receiving keys under festive bunting, no text, no logos, faces not detailed.",
+        "alt_text": "Ilustrasi deretan rumah baru dengan keluarga menerima kunci di bawah hiasan bendera kecil.",
+        "facts_used": [
+          "Akad massal rumah subsidi skala nasional direncanakan di Kabupaten Malang, Jawa Timur pada 22 atau 23 Desember 2026.",
+          "Realisasi KPR FLPP mencapai 217.291 unit per 27 November 2026.",
+          "Target tahun ini 350.000 unit rumah."
+        ]
+      },
+      "story": {
+        "id": "8458b0dddf",
+        "title": "Akad Massal Akhir Desember Diharapkan Dongkrak Realisasi KPR FLPP",
+        "source": "Bisnis.com",
+        "published": "2026-11-30",
+        "link": "https://ekonomi.bisnis.com/read/20261130/47/2025659/akad-massal-akhir-desember-diharapkan-dongkrak-realisasi-kpr-flpp",
+        "text": "Menteri Perumahan dan Kawasan Permukiman (PKP) Maruarar Sirait mengumumkan rencana penyelenggaraan akad massal rumah subsidi skala nasional di Kabupaten Malang, Jawa Timur pada 22 atau 23 Desember 2026. BP Tapera mencatat realisasi KPR FLPP mencapai 217.291 unit per 27 November 2026. Target tahun ini 350.000 unit rumah."
+      },
+      "pick": {
+        "id": "8458b0dddf",
+        "audience": "Calon pembeli rumah subsidi (KPR FLPP)",
+        "angle": "Akad massal rumah subsidi direncanakan akhir Desember, jadi ini waktunya cek status pengajuan.",
+        "status": "planned",
+        "key_facts": [
+          "Akad massal rumah subsidi skala nasional direncanakan di Kabupaten Malang, Jawa Timur pada 22 atau 23 Desember 2026.",
+          "Realisasi KPR FLPP mencapai 217.291 unit per 27 November 2026.",
+          "Target tahun ini 350.000 unit rumah."
+        ],
+        "scores": {
+          "impact": 4,
+          "freshness": 4,
+          "fact_richness": 5,
+          "brand_safety": 5
+        },
+        "why": "Concrete dates and progress numbers for subsidised-home buyers."
+      },
+      "valid": true,
+      "problems": [],
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "problems": []
+        }
+      ]
+    }
+  ]
+}

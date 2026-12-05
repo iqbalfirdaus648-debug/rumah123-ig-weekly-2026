@@ -1,0 +1,21 @@
+name: Tests
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: pip install -r requirements.txt
+      - name: n8n export is up to date with prompts/
+        run: python scripts/build_n8n.py && git diff --exit-code n8n/
+      - name: Unit + parity + end-to-end (mock) tests
+        run: python -m unittest discover -s tests -v
+

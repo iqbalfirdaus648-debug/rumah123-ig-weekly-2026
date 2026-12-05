@@ -1,0 +1,35 @@
+name: Weekly IG posts
+
+on:
+  schedule:
+    - cron: "7 1 * * 1"        # every Monday 08:07 WIB (01:07 UTC)
+  workflow_dispatch:            # "Run workflow" button for a manual run
+    inputs:
+      posts:
+        description: "How many posts"
+        default: "3"
+
+permissions:
+  contents: write              # to commit outputs/ back to the repo
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Generate posts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PYTHONPATH: src
+        run: python -m ig_generator --provider gemini --posts "${{ github.event.inputs.posts || '3' }}"
+      - name: Commit outputs
+        run: |
+          git config user.name "ig-generator-bot"
+          git config user.email "ig-generator-bot@users.noreply.github.com"
+          git add outputs data
+          git diff --cached --quiet || git commit -m "Weekly IG posts $(date -u +%G-W%V)"
+          git push

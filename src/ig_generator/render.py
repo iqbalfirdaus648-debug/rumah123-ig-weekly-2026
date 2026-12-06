@@ -367,6 +367,18 @@ def render_card(post: dict, story: dict, path: Path, idx: int = 0) -> bool:
     return True
 
 
+COLOR_NAMES = ["biru cyan", "ungu magenta", "hijau lime"]
+HOUSE_NAMES = ["rumah atap pelana dengan cerobong", "rumah dua lantai dengan lampu jalan", "rumah modern atap datar berdinding kaca"]
+
+
+def card_alt_text(post: dict, story: dict, idx: int = 0) -> str:
+    """Accurate alt text for the rendered card (the model's own alt_text describes a photo that is not used)."""
+    sub = post["subheadline"].strip().rstrip(".")
+    return (f"Kartu info properti Rumah123 bernuansa {COLOR_NAMES[idx % 3]} dengan judul \"{post['headline']}\". "
+            f"{sub}. Latar berupa ilustrasi {HOUSE_NAMES[idx % 3]} di antara gedung-gedung kota pada malam hari. "
+            f"Sumber: {story['source']}.")
+
+
 def write_outputs(out_dir: Path, results: list[dict], meta: dict) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     md = [f"# Rumah123 weekly IG posts — {meta['week']}", ""]
@@ -377,6 +389,7 @@ def write_outputs(out_dir: Path, results: list[dict], meta: dict) -> Path:
         md += [f"> **Note:** {meta['note']}", ""]
     for i, r in enumerate(results, 1):
         post, story, pick = r["post"], r["story"], r["pick"]
+        r["card_alt_text"] = card_alt_text(post, story, i - 1)
         card = out_dir / f"post-{i}.png"
         has_card = render_card(post, story, card, i - 1)
         md += [f"## Post {i}: {post['headline']}", ""]
@@ -397,8 +410,9 @@ def write_outputs(out_dir: Path, results: list[dict], meta: dict) -> Path:
             " ".join(post["hashtags"]),
             "```",
             "",
-            f"**Image brief:** {post['image_brief']}  ",
-            f"**Alt text:** {post['alt_text']}",
+            f"**Alt text (kartu yang dirender):** {card_alt_text(post, story, i - 1)}  ",
+            f"**Image brief (dari model, tidak dipakai kartu):** {post['image_brief']}  ",
+            f"**Alt text (dari model, untuk foto):** {post['alt_text']}",
             "",
         ]
     (out_dir / "README.md").write_text("\n".join(md), encoding="utf-8")

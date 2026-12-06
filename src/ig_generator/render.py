@@ -85,26 +85,80 @@ def render_card(post: dict, story: dict, path: Path, idx: int = 0) -> bool:
     img = Image.alpha_composite(img, wins.filter(ImageFilter.GaussianBlur(6)))
     img = Image.alpha_composite(img, wins)
 
-    # 3) main house, bottom right, with neon outline + glow
-    cx, bw_, bh_, rh = W - 330, 470, 175, 135
-    L, R, T, B = cx - bw_ // 2, cx + bw_ // 2, ground - bh_, ground
-    apex = (cx, T - rh)
-    roof = [(L - 40, T), apex, (R + 40, T)]
+    # 3) house (a different style per post) with neon outline + glow
     house, glow = layer(), layer()
     hd, gd = ImageDraw.Draw(house), ImageDraw.Draw(glow)
-    hd.rectangle([R - 120, T - rh + 40, R - 80, T - 30], fill=_rgb(top, 255), outline=acc, width=4)   # chimney
-    hd.rectangle([L, T, R, B], fill=_rgb(top, 245))
-    hd.polygon(roof, fill=_rgb(top, 245))
-    for dr in (gd, hd):
-        dr.line(roof + [roof[0]], fill=_rgb(accent, 255), width=6, joint="curve")
-        dr.rectangle([L, T, R, B], outline=_rgb(accent, 255), width=5)
     warm = (255, 226, 150, 255)
-    hd.rectangle([cx - 38, B - 105, cx + 38, B], fill=warm)                      # door
-    for wx0 in (L + 40, R - 130):
-        hd.rectangle([wx0, T + 35, wx0 + 90, T + 105], fill=warm)                # windows
-        hd.line([wx0 + 45, T + 35, wx0 + 45, T + 105], fill=_rgb(top), width=4)
-        hd.line([wx0, T + 70, wx0 + 90, T + 70], fill=_rgb(top), width=4)
-    hd.ellipse([cx - 10, T - 70, cx + 10, T - 50], fill=warm)                    # attic light
+    A = _rgb(accent, 255)
+    dark = _rgb(top, 250)
+
+    def o_rect(box, w=5):
+        for dr in (gd, hd):
+            dr.rectangle(box, outline=A, width=w)
+
+    def o_poly(pts, w=6):
+        for dr in (gd, hd):
+            dr.line(pts + [pts[0]], fill=A, width=w, joint="curve")
+
+    def window(x0, y0, w, h):
+        hd.rectangle([x0, y0, x0 + w, y0 + h], fill=warm)
+        hd.line([x0 + w // 2, y0, x0 + w // 2, y0 + h], fill=dark, width=4)
+        hd.line([x0, y0 + h // 2, x0 + w, y0 + h // 2], fill=dark, width=4)
+
+    variant = idx % 3
+    if variant == 0:      # classic gable house with chimney sitting ON the roof slope
+        cx, bw_, bh_, rh = W - 330, 470, 175, 135
+        L, R, T, B = cx - bw_ // 2, cx + bw_ // 2, ground - bh_, ground
+        apex = (cx, T - rh)
+        roof = [(L - 40, T), apex, (R + 40, T)]
+        kx = cx + 120
+        ys = apex[1] + (kx - cx) / (R + 40 - cx) * rh
+        hd.rectangle([kx - 22, ys - 75, kx + 22, ys + 25], fill=dark)
+        o_rect([kx - 22, ys - 75, kx + 22, ys + 25], 4)
+        hd.polygon(roof, fill=dark)
+        hd.rectangle([L, T, R, B], fill=dark)
+        o_poly(roof)
+        o_rect([L, T, R, B])
+        hd.rectangle([cx - 38, B - 105, cx + 38, B], fill=warm)
+        window(L + 40, T + 35, 90, 70)
+        window(R - 130, T + 35, 90, 70)
+        hd.ellipse([cx - 10, T - 70, cx + 10, T - 50], fill=warm)
+    elif variant == 1:    # two-storey house, left side
+        cx, bw_, bh_, rh = 350, 400, 240, 100
+        L, R, T, B = cx - bw_ // 2, cx + bw_ // 2, ground - bh_, ground
+        roof = [(L - 30, T), (L + 70, T - rh), (R - 70, T - rh), (R + 30, T)]
+        hd.polygon(roof, fill=dark)
+        hd.rectangle([L, T, R, B], fill=dark)
+        o_poly(roof)
+        o_rect([L, T, R, B])
+        for dr in (gd, hd):
+            dr.line([L, T + 110, R, T + 110], fill=A, width=4)
+        window(L + 50, T + 25, 80, 60)
+        window(R - 130, T + 25, 80, 60)
+        window(L + 40, T + 135, 80, 70)
+        window(R - 120, T + 135, 80, 70)
+        hd.rectangle([cx - 32, B - 95, cx + 32, B], fill=warm)
+        hd.ellipse([cx - 9, T - 78, cx + 9, T - 60], fill=warm)
+    else:                 # modern flat-roof house + tree, right side
+        cx = W - 360
+        L, R, T, B = cx - 230, cx + 230, ground - 200, ground
+        up = [cx - 230, T - 95, cx - 40, T]
+        hd.rectangle([L, T, R, B], fill=dark)
+        hd.rectangle(up, fill=dark)
+        o_rect([L, T, R, B])
+        o_rect(up)
+        for dr in (gd, hd):
+            dr.line([L - 25, T, R + 25, T], fill=A, width=8)          # roof slab
+        hd.rectangle([cx - 190, T - 70, cx - 80, T - 22], fill=warm)    # upper window
+        hd.rectangle([cx - 200, T + 40, cx + 20, B - 30], fill=warm)    # big glass wall
+        for gx in (cx - 127, cx - 54):
+            hd.line([gx, T + 40, gx, B - 30], fill=dark, width=4)
+        hd.rectangle([cx + 70, B - 110, cx + 130, B], fill=warm)        # door
+        tx = R + 60
+        hd.rectangle([tx - 7, B - 90, tx + 7, B], fill=dark)
+        o_rect([tx - 7, B - 90, tx + 7, B], 3)
+        for dr in (gd, hd):
+            dr.ellipse([tx - 48, B - 190, tx + 48, B - 80], outline=A, width=5)
     img = Image.alpha_composite(img, glow.filter(ImageFilter.GaussianBlur(14)))
     img = Image.alpha_composite(img, house)
 

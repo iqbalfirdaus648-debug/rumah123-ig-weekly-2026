@@ -1,52 +1,52 @@
 {
   "meta": {
     "week": "2026-W49",
-    "generated_at": "2026-12-06 02:28 UTC",
+    "generated_at": "2026-12-06 02:34 UTC",
     "provider": "gemini",
     "model": "gemini-3.5-flash",
     "note": null,
     "candidates": 25,
-    "llm_calls": 5
+    "llm_calls": 4
   },
   "posts": [
     {
       "post": {
-        "hook": "Mau ambil KPR KUR tapi takut kuotanya keburu habis? 🏠",
-        "caption": "Mau ambil KPR KUR tapi takut kuotanya keburu habis? 🏠\n\nBTN terus memacu penyaluran KUR Perumahan yang sudah terealisasi sebesar Rp7,6 triliun. Angka ini tercatat baru mencapai 76% dari target penyaluran.\n\n- 💼 Peluang buat kamu pelaku usaha yang butuh rumah.\n- 📊 Realisasi baru 76%, masih ada sisa kuota target.\n- 📝 Pas untuk mulai siapkan dokumen persyaratan usaha.\n\nCatatan: Penyaluran KUR Perumahan masih berjalan. Cek detail resminya sebelum mengambil keputusan.\n\nKalau mau beli rumah pertama, kamu lebih milih yang mana?\nA. Tim Hunian Siap Huni\nB. Tim Beli Tanah Dulu\nJawab A atau B dan berikan alasan kamu! 💬\n\nKalau berguna, simpan postingan ini dan cek simulasi KPR di Rumah123 untuk bantu hitung estimasi cicilan kamu. 💡\n\nSumber: feedberry.com, 06/12/2026",
+        "hook": "Warga Sorong yang lagi nyari rumah pertama, ada kabar segar! 🏠",
+        "caption": "Warga Sorong yang lagi nyari rumah pertama, ada kabar segar! 🏠\n\nRencananya, sebanyak 260 unit rumah subsidi mulai dibangun di Sorong. Hunian ini disiapkan dengan penawaran uang muka (DP) mulai dari Rp2,4 juta.\n\n🏠 260 unit rumah subsidi mulai dibangun di Sorong\n💰 Uang muka (DP) mulai dari Rp2,4 juta\n📋 Peluang menarik untuk pembeli rumah pertama\n\nCatatan: Proyek ini masih dalam tahap pembangunan, cek detail resminya sebelum mengambil keputusan.\n\nKalau dana DP sudah siap, kamu pilih yang mana? 🛠️\nA. Tim Langsung Amankan Unit\nB. Tim Survey Lokasi Dulu\nJawab A atau B beserta alasannya!\n\nKalau berguna, simpan postingan ini atau bagikan ke teman di Sorong, lalu coba simulasi KPR di Rumah123 biar makin mantap! 📲\n\nSumber: prudensi, 05/12/2026",
         "hashtags": [
           "#Rumah123",
-          "#KURPerumahan",
-          "#KPRBTN",
-          "#InfoKPR",
-          "#RumahPertama"
+          "#RumahSubsidi",
+          "#InfoSorong",
+          "#RumahPertama",
+          "#KPRRumah"
         ],
-        "headline": "Kuota KUR Perumahan Masih Ada!",
-        "subheadline": "Realisasi KUR Perumahan BTN tembus Rp7,6 triliun atau 76% target.",
-        "image_brief": "A minimalist miniature wooden house placed alongside a calculator and financial notebooks on a clean desk.",
-        "alt_text": "Miniatur rumah kayu minimalis di atas meja kerja bersanding dengan kalkulator dan buku catatan keuangan.",
+        "headline": "260 Rumah Subsidi Mulai Dibangun",
+        "subheadline": "Kabar baik buat warga Sorong, DP mulai Rp2,4 juta.",
+        "image_brief": "A clean 3D illustration of a neat neighborhood with simple modern houses being developed under a bright clear sky.",
+        "alt_text": "Ilustrasi kawasan rumah subsidi minimalis yang mulai dibangun di lokasi yang asri.",
         "facts_used": [
-          "BTN memacu penyaluran KUR Perumahan.",
-          "Realisasi KUR Perumahan mencapai Rp7,6 Triliun.",
-          "Capaian penyaluran baru mencapai 76% Target."
+          "DP Cuma Rp2,4 Juta",
+          "260 Rumah Subsidi",
+          "Mulai Dibangun di Sorong"
         ]
       },
       "story": {
-        "id": "3c80c1b5da",
-        "title": "BTN Pacu KUR Perumahan Rp7,6 Triliun, Baru 76% Target",
-        "source": "feedberry.com",
-        "published": "2026-12-06",
-        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPcC1YVjlPTjFjWXUwTU5vZFp3cEN5QVNoUEJyVkVDZFIzbG1MYkJkQzNEeUxEd2FJWHM0X0Y0REV5bzVnUFAyUXdEZ2UwOWpaSHdtTXltQndScXE3SVRmUkZjUy1ySkd1Tm84VXJvYzR5QXhvbklqZF9lZGpEc3AwNVVvOGxKVVU?oc=5",
-        "text": "BTN Pacu KUR Perumahan Rp7,6 Triliun, Baru 76% Target"
+        "id": "83b3efa0fb",
+        "title": "DP Cuma Rp2,4 Juta, 260 Rumah Subsidi Mulai Dibangun di Sorong",
+        "source": "prudensi",
+        "published": "2026-12-05",
+        "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPZkZ3S1ZXUXdTa2FsU2U1LWFpdzh0VE9xZ1pWaUxRUkFjaFlLZUFPcEZzRjVNb0RubFd6YjliSVdKUS15VmZ1QUZUYkFRY1puZ2RwQ3A4NnhFNHZSQWRPVXdlN1lmTEY5VnRYRG1mMWp1TEFjMVN6eVFnQlAwaUljZ1lhR29BRl8zQWc?oc=5",
+        "text": "DP Cuma Rp2,4 Juta, 260 Rumah Subsidi Mulai Dibangun di Sorong"
       },
       "pick": {
-        "id": "3c80c1b5da",
-        "audience": "first-time buyers and small business owners seeking home financing",
-        "angle": "Pengajuan KUR Perumahan BTN masih berpeluang besar karena kuota akhir tahun baru terealisasi 76 persen.",
-        "status": "event",
+        "id": "83b3efa0fb",
+        "audience": "First-time home buyers in Sorong",
+        "angle": "Subsidized housing availability is expanding in Sorong with down payments starting from Rp2.4 million for 260 new units.",
+        "status": "planned",
         "key_facts": [
-          "BTN memacu penyaluran KUR Perumahan.",
-          "Realisasi KUR Perumahan mencapai Rp7,6 Triliun.",
-          "Capaian penyaluran baru mencapai 76% Target."
+          "DP Cuma Rp2,4 Juta",
+          "260 Rumah Subsidi",
+          "Mulai Dibangun di Sorong"
         ],
         "scores": {
           "impact": 4,
@@ -54,124 +54,65 @@
           "fact_richness": 4,
           "brand_safety": 4
         },
-        "why": "Memberikan kepastian informasi kuota pembiayaan KUR Perumahan BTN yang masih terbuka bagi pencari rumah."
+        "why": "Provides actionable pricing and availability data for entry-level buyers looking for affordable housing in Sorong."
       },
       "valid": true,
       "problems": [],
-      "attempts": 2,
+      "attempts": 1,
       "history": [
         {
           "attempt": 1,
-          "problems": [
-            "Banned phrase used: \"100%\".",
-            "caption: these numbers do not appear in the story text: ['100']. Remove them or use the exact figure from the story."
-          ]
-        },
-        {
-          "attempt": 2,
           "problems": []
         }
-      ]
+      ],
+      "card_alt_text": "Kartu info properti Rumah123 bernuansa biru cyan dengan judul \"260 Rumah Subsidi Mulai Dibangun\". Kabar baik buat warga Sorong, DP mulai Rp2,4 juta. Latar berupa ilustrasi rumah atap pelana dengan cerobong di antara gedung-gedung kota pada malam hari. Sumber: prudensi."
     },
     {
       "post": {
-        "hook": "Gajian baru lewat, tapi pikiran udah pusing mikirin cicilan KPR? 💸",
-        "caption": "Gajian baru lewat, tapi pikiran udah pusing mikirin cicilan KPR? 💸\n\nCIMB Niaga menyoroti kenaikan kredit bermasalah karena kelompok kelas menengah mulai kesulitan membayar KPR.\n\n📊 Evaluasi lagi pengeluaran rutin bulanan\n🛡️ Siapkan dana darurat cicilan rumah\n💡 Jaga rasio utang tetap aman\n\nCatatan: Ini perkembangan kondisi pasar terkini, cek detail resminya sebelum mengambil keputusan.\n\nMau fokus ke strategi apa buat mengamankan cicilan KPR kamu? 🧐\nA. Tim Ketat Hemat Pengeluaran\nB. Tim Cari Tambahan Penghasilan\nJawab A atau B dan tulis alasannya!\n\nKalau berguna, simpan postingan ini dan manfaatkan fitur simulasi KPR di Rumah123 untuk atur anggaran kamu. 📲\n\nSumber: republika.co.id, 05/12/2026",
+        "hook": "Punya usaha jalan terus, impian punya rumah tetap dipikirin 🏠",
+        "caption": "Punya usaha jalan terus, impian punya rumah tetap dipikirin 🏠\n\nHingga November 2026, BTN mencatatkan penyaluran KUR Perumahan yang sudah mencapai Rp7,6 triliun.\n\n💡 Akses pembiayaan sektor perumahan terus berjalan\n💼 Peluang dukungan modal bagi para pelaku usaha\n\nCatatan: Berita ini bersifat final, cek detail resminya sebelum mengambil keputusan.\n\nPilih fokus prioritasmu saat ini:\nA. Tim Putar Modal Usaha\nB. Tim Amankan Rumah Impian\nJawab A atau B dan tulis alasanmu di kolom komentar! 💬\n\nKalau berguna, simpan postingan ini dan bagikan ke teman pejuang usahamu, atau langsung cek simulasi KPR di Rumah123! 📲\n\nSumber: Kompas.com, 05/12/2026",
         "hashtags": [
           "#Rumah123",
-          "#TipsKPR",
-          "#CicilanRumah",
-          "#KeuanganKeluarga",
-          "#KelasMenengah"
+          "#KURPerumahan",
+          "#InfoKPR",
+          "#PropertiIndonesia",
+          "#PejuangUsaha"
         ],
-        "headline": "Kelas Menengah Mulai Sulit Bayar KPR?",
-        "subheadline": "CIMB Niaga soroti kenaikan kredit KPR bermasalah saat ini.",
-        "image_brief": "A cozy living room setting showing a house key on a wooden table beside a calculator and a cup of coffee, soft warm lighting.",
-        "alt_text": "Kunci rumah di atas meja kayu di samping kalkulator dan cangkir kopi dalam ruangan bersuasana hangat.",
+        "headline": "BTN Salurkan KUR Perumahan Rp7,6 Triliun",
+        "subheadline": "Capaian penyaluran KUR sektor perumahan ini tercatat hingga November 2026.",
+        "image_brief": "A warm overhead photograph of a small business owner reviewing financial notebooks next to a miniature house concept on a wooden desk.",
+        "alt_text": "Foto dari atas memperlihatkan catatan keuangan usaha di sebelah miniatur rumah kayu.",
         "facts_used": [
-          "Kelas Menengah mulai sulit bayar KPR.",
-          "CIMB Niaga soroti kenaikan kredit bermasalah."
+          "BTN Salurkan KUR Perumahan",
+          "Rp 7,6 Triliun",
+          "hingga November 2026"
         ]
       },
       "story": {
-        "id": "36418af4ef",
-        "title": "Kelas Menengah Mulai Sulit Bayar KPR, CIMB Niaga Soroti Kenaikan Kredit Bermasalah",
-        "source": "republika.co.id",
+        "id": "09a8f5f01c",
+        "title": "BTN Salurkan KUR Perumahan Rp 7,6 Triliun hingga November 2026",
+        "source": "Kompas.com",
         "published": "2026-12-05",
-        "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNdzdxN25XdUFERldOamxZbWI1RmNkMS1iM0lHbjY1azZPQWtab0RVUW1KNnRSMm5LT29KeDlWdnNJOV93QkQ2SWJUbVFHV0ZCS0hMYzNaM1JqRmJOVkxSc3R2UUpQT211bUtxVUVhQVR3U2R5Y1h6dWVnUklWY3BmWXRZVXFXVmJVWlJNU0RjNE1oMi1SY0piYlIwQXc4V3NPLXdmbllKYXhoeEZRM1B5VE40cXcyMFJoMkg2andIQ0NhNGpJSHBSRDhR?oc=5",
-        "text": "Kelas Menengah Mulai Sulit Bayar KPR, CIMB Niaga Soroti Kenaikan Kredit Bermasalah"
+        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOaU0xN0hicjhaQ1RwVlhQc28yajgteE9hNGJUVTFHdGY1RFd5SHlWRjRmd2h1dDRhbnE5dWpLbDlYM0NuZ2pvRTNHUjdLTWsxLVdaS0ZnTXFucTZmOVE3aDJyRU9ZTVZJVjFFM1FVdGR5ZlBIX0tMangwNS1xdkI1ZGVQWXFGcVQ1LTdLSDU5RkxhLTRzd2I2MVd2YmFnRmx3elVUQVluTnlCT2hQd2hDb0VR?oc=5",
+        "text": "BTN Salurkan KUR Perumahan Rp 7,6 Triliun hingga November 2026"
       },
       "pick": {
-        "id": "36418af4ef",
-        "audience": "existing KPR holders and middle-class home buyers",
-        "angle": "Masyarakat kelas menengah perlu lebih cermat mengelola arus kas bulanan di tengah tren risiko kenaikan kredit KPR bermasalah.",
-        "status": "event",
+        "id": "09a8f5f01c",
+        "audience": "Small business owners and housing loan applicants",
+        "angle": "Housing KUR realization reached Rp7.6 trillion through November 2026, showing continued liquidity support for sector financing.",
+        "status": "final",
         "key_facts": [
-          "Kelas Menengah mulai sulit bayar KPR.",
-          "CIMB Niaga soroti kenaikan kredit bermasalah."
+          "BTN Salurkan KUR Perumahan",
+          "Rp 7,6 Triliun",
+          "hingga November 2026"
         ],
         "scores": {
           "impact": 4,
-          "freshness": 4,
-          "fact_richness": 3,
-          "brand_safety": 4
-        },
-        "why": "Penting sebagai gambaran kondisi finansial kelas menengah dalam mempertahankan angsuran KPR."
-      },
-      "valid": true,
-      "problems": [],
-      "attempts": 1,
-      "history": [
-        {
-          "attempt": 1,
-          "problems": []
-        }
-      ]
-    },
-    {
-      "post": {
-        "hook": "Lagi berburu rumah impian atau properti di Bali? 🏠",
-        "caption": "Lagi berburu rumah impian atau properti di Bali? 🏠\n\nBPD Bali telah menyalurkan kredit perumahan sebesar Rp 309,9 Miliar. Realisasi penyaluran ini tercatat berhasil melampaui target 2026.\n\n- 🏝️ Pasokan pembiayaan KPR daerah Bali sangat memadai.\n- 💡 Peluang pengajuan pembiayaan hunian semakin terbuka lebar.\n- 🏢 Waktu tepat untuk mulai survei properti incaranmu.\n\nCatatan: Penyaluran kredit ini sudah terealisasi, cek detail resminya sebelum mengambil keputusan.\n\nKalau mau punya properti di Bali, kamu lebih pilih mana? 🏝️\nA. Tim tinggal sendiri buat nikmati suasana.\nB. Tim disewakan lagi buat investasi.\nJawab A atau B beserta alasanmu!\n\nKalau berguna, simpan postingan ini dan bagikan ke temanmu, lalu coba simulasi KPR di Rumah123! 📲\n\nSumber: detikcom, 05/12/2026",
-        "hashtags": [
-          "#Rumah123",
-          "#KPRBali",
-          "#PropertiBali",
-          "#RumahImpian",
-          "#InfoProperti"
-        ],
-        "headline": "Penyaluran Kredit Perumahan Bali Tembus Target",
-        "subheadline": "BPD Bali salurkan kredit perumahan sebesar Rp 309,9 Miliar",
-        "image_brief": "A tropical modern Balinese residential house with lush green trees and a clear blue sky.",
-        "alt_text": "Foto rumah modern bergaya Bali dengan halaman hijau dan langit cerah.",
-        "facts_used": [
-          "BPD Bali salurkan kredit perumahan sebesar Rp 309,9 Miliar.",
-          "Penyaluran kredit perumahan tersebut lampaui target 2026."
-        ]
-      },
-      "story": {
-        "id": "4d04b77554",
-        "title": "BPD Bali Salurkan Kredit Perumahan Rp 309,9 Miliar, Lampaui Target 2026",
-        "source": "detikcom",
-        "published": "2026-12-05",
-        "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNOU9EYnJfTUJHMXhrLWpfWF9RRmlzOFptWHBoaUNVREhtbmlpSU1vU3hNSnlrS3dsVXktTlpSMWhfRHQ4WWxkNC1qMHh4RklndDZuSWs0a3BSbUc0NDYyYjZsbWF6S3Z4UEZfS1d6SnZjOEI1QVp0eEE1Yzh5dDFzOXNDa3VDOURXMC1lWVplM3ViVzh0UkhWaVFzaTJkMFFCd1hGWWVRemg3b1BabnlOY2RHWHfSAboBQVVfeXFMUEpGNFhPaThpRjJJLUN5WVozWjFNVUNfM0lnckU2dGw5ZjVLSkt0TC1VM3p4R1FzZ3B1UkkwQ1Jua3RWQkxlLWRySjNHZVRDbG1VdFAyODh4NjhLTTY0MkVPNXBzdnZsNURFVE43SXU1UzRxbklRMjJRa3hQMHZyTFFsMVFMZzdBZHZ0TE1KNlpyNEhpaWpFVFVGZEc2NnYtZkpjbjZJR1BYdDY3Y3FIVFJKNVVjTXJkWS1n?oc=5",
-        "text": "BPD Bali Salurkan Kredit Perumahan Rp 309,9 Miliar, Lampaui Target 2026"
-      },
-      "pick": {
-        "id": "4d04b77554",
-        "audience": "home buyers and property investors in Bali",
-        "angle": "Ketersediaan dana KPR daerah di Bali sangat memadai seiring realisasi penyaluran BPD Bali yang melampaui target.",
-        "status": "final",
-        "key_facts": [
-          "BPD Bali salurkan kredit perumahan sebesar Rp 309,9 Miliar.",
-          "Penyaluran kredit perumahan tersebut lampaui target 2026."
-        ],
-        "scores": {
-          "impact": 3,
-          "freshness": 4,
+          "freshness": 5,
           "fact_richness": 4,
           "brand_safety": 4
         },
-        "why": "Menunjukkan dukungan pembiayaan perumahan lokal yang kuat bagi konsumen properti di Bali."
+        "why": "Offers verifiable macro-financing figures on housing loan realization up to November 2026."
       },
       "valid": true,
       "problems": [],
@@ -181,7 +122,66 @@
           "attempt": 1,
           "problems": []
         }
-      ]
+      ],
+      "card_alt_text": "Kartu info properti Rumah123 bernuansa ungu magenta dengan judul \"BTN Salurkan KUR Perumahan Rp7,6 Triliun\". Capaian penyaluran KUR sektor perumahan ini tercatat hingga November 2026. Latar berupa ilustrasi rumah dua lantai dengan lampu jalan di antara gedung-gedung kota pada malam hari. Sumber: Kompas.com."
+    },
+    {
+      "post": {
+        "hook": "Lagi siapkan dana KPR? Tengok kewaspadaan bank untuk 2027 dulu! 🧐",
+        "caption": "Lagi siapkan dana KPR? Tengok kewaspadaan bank untuk 2027 dulu! 🧐\n\nCIMB Niaga mewaspadai potensi kenaikan kredit bermasalah KPR pada tahun 2027 mendatang.\n\n💡 Hitung ulang kemampuan cicilan jangka panjangmu\n📊 Siapkan dana darurat cadangan cicilan\n🔍 Cek kondisi rasio utang sebelum ajukan KPR\n\nCatatan: Ini adalah proyeksi kewaspadaan dan belum final, cek detail resminya sebelum mengambil keputusan.\n\nSaat merencanakan KPR, kamu lebih pilih strategi yang mana? ⚖️\nA. Tim Tenor Panjang biar cicilan bulanan ringan\nB. Tim Tenor Pendek biar utang cepat lunas\nJawab A atau B dan tulis alasan kamu!\n\nKalau berguna, simpan postingan ini atau bagikan ke temanmu, dan coba simulasi KPR di Rumah123 agar perencanaan keuanganmu makin matang. 📲\n\nSumber: Limapagi, 05/12/2026",
+        "hashtags": [
+          "#Rumah123",
+          "#TipsKPR",
+          "#CIMBNiaga",
+          "#InfoProperti",
+          "#KeuanganKPR"
+        ],
+        "headline": "Bank Waspadai Kredit KPR Bermasalah 2027",
+        "subheadline": "CIMB Niaga antisipasi potensi kenaikan kredit bermasalah KPR pada 2027.",
+        "image_brief": "A modern 3D illustration of a miniature house resting safely on a financial scale next to a calendar page.",
+        "alt_text": "Ilustrasi 3D konseptual miniatur rumah di atas timbangan keuangan di dekat kalender.",
+        "facts_used": [
+          "CIMB Niaga",
+          "Kenaikan Kredit Bermasalah KPR",
+          "pada 2027"
+        ]
+      },
+      "story": {
+        "id": "400d7c2abb",
+        "title": "CIMB Niaga Waspadai Kenaikan Kredit Bermasalah KPR pada 2027",
+        "source": "Limapagi",
+        "published": "2026-12-05",
+        "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5rUWJzNFNpQkttcERPQzB2cVVaR1lmVXhVUnhWREhYUUZqc3dDUENTaV9FLXcwd3l4WnlYWnI3TGctX3lHWVM1RnN0OThKdktPblpKMW40OGt6WUdRajVCQk42MGRselU?oc=5",
+        "text": "CIMB Niaga Waspadai Kenaikan Kredit Bermasalah KPR pada 2027"
+      },
+      "pick": {
+        "id": "400d7c2abb",
+        "audience": "Mortgage applicants and property investors",
+        "angle": "CIMB Niaga anticipates potential rises in non-performing mortgages (KPR) by 2027, signaling tighter risk assessment ahead.",
+        "status": "planned",
+        "key_facts": [
+          "CIMB Niaga",
+          "Kenaikan Kredit Bermasalah KPR",
+          "pada 2027"
+        ],
+        "scores": {
+          "impact": 3,
+          "freshness": 5,
+          "fact_richness": 3,
+          "brand_safety": 4
+        },
+        "why": "Highlights upcoming banking risk projections for mortgage defaults looking ahead to 2027."
+      },
+      "valid": true,
+      "problems": [],
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "problems": []
+        }
+      ],
+      "card_alt_text": "Kartu info properti Rumah123 bernuansa hijau lime dengan judul \"Bank Waspadai Kredit KPR Bermasalah 2027\". CIMB Niaga antisipasi potensi kenaikan kredit bermasalah KPR pada 2027. Latar berupa ilustrasi rumah modern atap datar berdinding kaca di antara gedung-gedung kota pada malam hari. Sumber: Limapagi."
     }
   ]
 }

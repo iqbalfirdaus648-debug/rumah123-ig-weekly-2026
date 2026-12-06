@@ -1,116 +1,114 @@
 # Rumah123 weekly IG posts — 2026-W49
 
-Generated 2026-12-06 02:22 UTC · provider `gemini` · model `gemini-3.5-flash` · 25 candidate stories → 3 posts · 4 LLM calls
+Generated 2026-12-06 02:28 UTC · provider `gemini` · model `gemini-3.5-flash` · 25 candidate stories → 3 posts · 5 LLM calls
 
-## Post 1: BTN Siapkan KPR Tenor 40 Tahun
+## Post 1: Kuota KUR Perumahan Masih Ada!
 
 ![post 1 card](post-1.png)
 
-**Audience:** Masyarakat Manggarai dan Pembeli Rumah Pertama  
-**Angle:** Opsi KPR hingga 40 tahun dari BTN dapat menekan cicilan bulanan sehingga hunian lebih terjangkau.  
-**Story:** [BTN Siapkan KPR hingga 40 Tahun untuk Hunian Masyarakat Manggarai](https://news.google.com/rss/articles/CBMiZkFVX3lxTE9ZdUhVZGRvWTdyNFNPS3Njd3dhd212aFFvWUxySnd6eUxUeWFCT3hLQUJROWVfYnVJQjNubnJFdGJ6YmlhUmh4T3N6NDdodzZKSW9vcTVtRU5Zb3JzdUwxZHBiRGE5Zw?oc=5) (TradingView, 2026-12-05)  
-**Checks:** ✅ passed validator after 1 attempt(s)
+**Audience:** first-time buyers and small business owners seeking home financing  
+**Angle:** Pengajuan KUR Perumahan BTN masih berpeluang besar karena kuota akhir tahun baru terealisasi 76 persen.  
+**Story:** [BTN Pacu KUR Perumahan Rp7,6 Triliun, Baru 76% Target](https://news.google.com/rss/articles/CBMihwFBVV95cUxPcC1YVjlPTjFjWXUwTU5vZFp3cEN5QVNoUEJyVkVDZFIzbG1MYkJkQzNEeUxEd2FJWHM0X0Y0REV5bzVnUFAyUXdEZ2UwOWpaSHdtTXltQndScXE3SVRmUkZjUy1ySkd1Tm84VXJvYzR5QXhvbklqZF9lZGpEc3AwNVVvOGxKVVU?oc=5) (feedberry.com, 2026-12-06)  
+**Checks:** ✅ passed validator after 2 attempt(s)
 
 **Caption**
 
 ```text
-Bayangin punya rumah dengan opsi KPR tenor 40 tahun! 🏡
+Mau ambil KPR KUR tapi takut kuotanya keburu habis? 🏠
 
-BTN rencananya menyiapkan program KPR hingga 40 tahun yang ditujukan untuk hunian masyarakat Manggarai.
+BTN terus memacu penyaluran KUR Perumahan yang sudah terealisasi sebesar Rp7,6 triliun. Angka ini tercatat baru mencapai 76% dari target penyaluran.
 
-💡 Potensi cicilan bulanan jadi lebih ringan.
-💡 Akses hunian makin terbuka untuk pembeli rumah pertama.
-💡 Opsi tenor ekstra panjang mencapai 40 tahun.
+- 💼 Peluang buat kamu pelaku usaha yang butuh rumah.
+- 📊 Realisasi baru 76%, masih ada sisa kuota target.
+- 📝 Pas untuk mulai siapkan dokumen persyaratan usaha.
 
-Catatan: Program ini masih rencananya disiapkan, cek detail resminya sebelum mengambil keputusan.
+Catatan: Penyaluran KUR Perumahan masih berjalan. Cek detail resminya sebelum mengambil keputusan.
 
-Kalau opsi ini resmi rilis, kamu bakal pilih mana? 🤔
-A. Tim Tenor Panjang: Cicilan bulanan terasa lebih ringan
-B. Tim Tenor Standar: Cepat lunas walau cicilan lebih besar
-Jawab A atau B beserta alasan kamu.
+Kalau mau beli rumah pertama, kamu lebih milih yang mana?
+A. Tim Hunian Siap Huni
+B. Tim Beli Tanah Dulu
+Jawab A atau B dan berikan alasan kamu! 💬
 
-Kalau berguna, simpan postingan ini dan bagikan ke temanmu yang mau simulasi KPR di Rumah123! 📲
+Kalau berguna, simpan postingan ini dan cek simulasi KPR di Rumah123 untuk bantu hitung estimasi cicilan kamu. 💡
 
-Sumber: TradingView, 05/12/2026
+Sumber: feedberry.com, 06/12/2026
 
-#Rumah123 #KPRBTN #InfoKPR #RumahPertama #Manggarai
+#Rumah123 #KURPerumahan #KPRBTN #InfoKPR #RumahPertama
 ```
 
-**Image brief:** Minimalist modern 3D illustration of a cozy family home with subtle calendar line art in the background, set in warm welcoming colors without text, logos, or faces.  
-**Alt text:** Ilustrasi 3D rumah modern dengan nuansa warna hangat yang mewakili hunian impian.
+**Image brief:** A minimalist miniature wooden house placed alongside a calculator and financial notebooks on a clean desk.  
+**Alt text:** Miniatur rumah kayu minimalis di atas meja kerja bersanding dengan kalkulator dan buku catatan keuangan.
 
-## Post 2: Peluang Rumah Subsidi untuk Pegawai PNM
+## Post 2: Kelas Menengah Mulai Sulit Bayar KPR?
 
 ![post 2 card](post-2.png)
 
-**Audience:** Pegawai PNM  
-**Angle:** Pegawai PNM memiliki akses khusus untuk memiliki rumah subsidi melalui skema kemitraan BP Tapera dan BRI.  
-**Story:** [BP Tapera dan BRI Buka Peluang Pegawai PNM Miliki Rumah Subsidi](https://news.google.com/rss/articles/CBMilwFBVV95cUxPeTQ1VlMzSk5rdVVOQXZpOFRVODFOSXBsdVFnZmh4VjRvemVvT2pPc3hDVUVoRFFPOFhJQWNkSnhSWDdPT0JfZkNqTS1SQTRlVjJJSHItaWszWkFfdTZfTHdQUUUzOHJtV0oxZXNfZXVZXzF1bF9ITnlXNUdpd0QxTG1aejExSU5VVUZmazdMWldqRVNjazRz?oc=5) (Indonesia Housing, 2026-12-05)  
+**Audience:** existing KPR holders and middle-class home buyers  
+**Angle:** Masyarakat kelas menengah perlu lebih cermat mengelola arus kas bulanan di tengah tren risiko kenaikan kredit KPR bermasalah.  
+**Story:** [Kelas Menengah Mulai Sulit Bayar KPR, CIMB Niaga Soroti Kenaikan Kredit Bermasalah](https://news.google.com/rss/articles/CBMiygFBVV95cUxNdzdxN25XdUFERldOamxZbWI1RmNkMS1iM0lHbjY1azZPQWtab0RVUW1KNnRSMm5LT29KeDlWdnNJOV93QkQ2SWJUbVFHV0ZCS0hMYzNaM1JqRmJOVkxSc3R2UUpQT211bUtxVUVhQVR3U2R5Y1h6dWVnUklWY3BmWXRZVXFXVmJVWlJNU0RjNE1oMi1SY0piYlIwQXc4V3NPLXdmbllKYXhoeEZRM1B5VE40cXcyMFJoMkg2andIQ0NhNGpJSHBSRDhR?oc=5) (republika.co.id, 2026-12-05)  
 **Checks:** ✅ passed validator after 1 attempt(s)
 
 **Caption**
 
 ```text
-Pegawai PNM mana suaranya, siap punya rumah sendiri? 🏠
+Gajian baru lewat, tapi pikiran udah pusing mikirin cicilan KPR? 💸
 
-BP Tapera dan BRI berencana membuka peluang kepemilikan rumah subsidi khusus bagi pegawai PNM.
+CIMB Niaga menyoroti kenaikan kredit bermasalah karena kelompok kelas menengah mulai kesulitan membayar KPR.
 
-- 🏢 Peluang akses kepemilikan rumah subsidi
-- 🤝 Skema kemitraan BP Tapera dan BRI
-- 📋 Khusus ditujukan bagi pegawai PNM
+📊 Evaluasi lagi pengeluaran rutin bulanan
+🛡️ Siapkan dana darurat cicilan rumah
+💡 Jaga rasio utang tetap aman
 
-Catatan: Rencana program ini masih belum final, cek detail resminya sebelum mengambil keputusan.
+Catatan: Ini perkembangan kondisi pasar terkini, cek detail resminya sebelum mengambil keputusan.
 
-Kalau program ini berjalan, kamu milih mana? 💭
-A. Tim Hunian Pinggir Kota
-B. Tim Hunian Dekat Kerja
-Jawab A atau B dan tulis alasanmu!
+Mau fokus ke strategi apa buat mengamankan cicilan KPR kamu? 🧐
+A. Tim Ketat Hemat Pengeluaran
+B. Tim Cari Tambahan Penghasilan
+Jawab A atau B dan tulis alasannya!
 
-Kalau berguna, simpan postingan ini, bagikan ke rekan kerja, dan mulai cari properti impianmu di Rumah123! 📲
+Kalau berguna, simpan postingan ini dan manfaatkan fitur simulasi KPR di Rumah123 untuk atur anggaran kamu. 📲
 
-Sumber: Indonesia Housing, 05/12/2026
+Sumber: republika.co.id, 05/12/2026
 
-#Rumah123 #RumahSubsidi #BPTapera #BankBRI #PegawaiPNM #InfoProperti
+#Rumah123 #TipsKPR #CicilanRumah #KeuanganKeluarga #KelasMenengah
 ```
 
-**Image brief:** A cozy modern architectural miniature house model placed on a neat desk with a notebook and pen.  
-**Alt text:** Ilustrasi maket rumah kecil modern di atas meja kerja yang rapi.
+**Image brief:** A cozy living room setting showing a house key on a wooden table beside a calculator and a cup of coffee, soft warm lighting.  
+**Alt text:** Kunci rumah di atas meja kayu di samping kalkulator dan cangkir kopi dalam ruangan bersuasana hangat.
 
-## Post 3: 378 Rumah Baru Diserahkan di Sultra!
+## Post 3: Penyaluran Kredit Perumahan Bali Tembus Target
 
 ![post 3 card](post-3.png)
 
-**Audience:** Masyarakat umum di Sulawesi Tenggara dan Anggota PNPP  
-**Angle:** Penyerahan 378 unit rumah baru di Sultra menambah pasokan hunian siap huni bagi masyarakat setempat.  
-**Story:** [Dukung Asta Cita Presiden Prabowo sebagai Prioritas Nasional, Polri Serahkan 378 Unit Perumahan bagi PNPP dan Masyarakat di Sultra](https://news.google.com/rss/articles/CBMi_wFBVV95cUxOUDVTM3h2SFpjQjNqcFp1T2JzN015c0ZLbWw3dkUtT0txaVFZWW45UnJfQ3Vtb3NKS05abThLZkRsclJ6R0JfODFxU1ZKMjBiZWRheFB5Z2c0XzA3ZTJsTnhuUEdhdGxsejdlRGlPT0NUaXVGQmFBemU2TjM4SWwyRmNFLTNodGVLSTVxV3dyZDRPVkxkVkQ4Vjl4ZXZPTVdaUEdHZlk0VDlFcmtXaW1PbXc3ZjBlR0lwamhfQlhPMWhROVQtaFhkdEpqVmR3Rm9Md2Q0cVVJVDRETkw4Y1RqcWttWGdJWFdMVDZrUVVid3pnN0Rmb2hHN3Byb0NKX0E?oc=5) (Tribratanews, 2026-12-05)  
+**Audience:** home buyers and property investors in Bali  
+**Angle:** Ketersediaan dana KPR daerah di Bali sangat memadai seiring realisasi penyaluran BPD Bali yang melampaui target.  
+**Story:** [BPD Bali Salurkan Kredit Perumahan Rp 309,9 Miliar, Lampaui Target 2026](https://news.google.com/rss/articles/CBMitAFBVV95cUxNOU9EYnJfTUJHMXhrLWpfWF9RRmlzOFptWHBoaUNVREhtbmlpSU1vU3hNSnlrS3dsVXktTlpSMWhfRHQ4WWxkNC1qMHh4RklndDZuSWs0a3BSbUc0NDYyYjZsbWF6S3Z4UEZfS1d6SnZjOEI1QVp0eEE1Yzh5dDFzOXNDa3VDOURXMC1lWVplM3ViVzh0UkhWaVFzaTJkMFFCd1hGWWVRemg3b1BabnlOY2RHWHfSAboBQVVfeXFMUEpGNFhPaThpRjJJLUN5WVozWjFNVUNfM0lnckU2dGw5ZjVLSkt0TC1VM3p4R1FzZ3B1UkkwQ1Jua3RWQkxlLWRySjNHZVRDbG1VdFAyODh4NjhLTTY0MkVPNXBzdnZsNURFVE43SXU1UzRxbklRMjJRa3hQMHZyTFFsMVFMZzdBZHZ0TE1KNlpyNEhpaWpFVFVGZEc2NnYtZkpjbjZJR1BYdDY3Y3FIVFJKNVVjTXJkWS1n?oc=5) (detikcom, 2026-12-05)  
 **Checks:** ✅ passed validator after 1 attempt(s)
 
 **Caption**
 
 ```text
-Kabar baik buat kamu yang lagi nyari rumah di Sultra! 🏠
+Lagi berburu rumah impian atau properti di Bali? 🏠
 
-Polri resmi menyerahkan 378 unit perumahan bagi PNPP dan masyarakat di Sulawesi Tenggara. Langkah penyerahan ini dilakukan guna mendukung Asta Cita Presiden Prabowo sebagai Prioritas Nasional.
+BPD Bali telah menyalurkan kredit perumahan sebesar Rp 309,9 Miliar. Realisasi penyaluran ini tercatat berhasil melampaui target 2026.
 
-📍 Pasokan hunian di wilayah Sultra resmi bertambah
-🔑 Akses rumah siap huni terbuka bagi PNPP dan warga
-🏠 Opsi pilihan tempat tinggal jadi makin beragam
+- 🏝️ Pasokan pembiayaan KPR daerah Bali sangat memadai.
+- 💡 Peluang pengajuan pembiayaan hunian semakin terbuka lebar.
+- 🏢 Waktu tepat untuk mulai survei properti incaranmu.
 
-Catatan: Penyerahan 378 unit rumah ini sudah dilakukan secara resmi. Cek detail resminya sebelum mengambil keputusan.
+Catatan: Penyaluran kredit ini sudah terealisasi, cek detail resminya sebelum mengambil keputusan.
 
-Kalau ada kesempatan punya rumah di Sultra, kamu pilih yang mana? 🤔
+Kalau mau punya properti di Bali, kamu lebih pilih mana? 🏝️
+A. Tim tinggal sendiri buat nikmati suasana.
+B. Tim disewakan lagi buat investasi.
+Jawab A atau B beserta alasanmu!
 
-A. Rumah dekat pusat kota
-B. Rumah di pinggir kota
+Kalau berguna, simpan postingan ini dan bagikan ke temanmu, lalu coba simulasi KPR di Rumah123! 📲
 
-Jawab A atau B beserta alasannya!
+Sumber: detikcom, 05/12/2026
 
-Kalau berguna, simpan postingan ini atau bagikan ke temanmu, dan simulasi KPR kamu di Rumah123 biar makin siap! 📑
-
-Sumber: Tribratanews, 05/12/2026
-
-#Rumah123 #InfoProperti #RumahSultra #PerumahanPolri #HunianMasyarakat
+#Rumah123 #KPRBali #PropertiBali #RumahImpian #InfoProperti
 ```
 
-**Image brief:** A neat modern residential complex with clean row houses and paved roads under a clear blue sky.  
-**Alt text:** Deretan rumah baru berdesain modern minimalis di area perumahan yang rapi dan bersih.
+**Image brief:** A tropical modern Balinese residential house with lush green trees and a clear blue sky.  
+**Alt text:** Foto rumah modern bergaya Bali dengan halaman hijau dan langit cerah.

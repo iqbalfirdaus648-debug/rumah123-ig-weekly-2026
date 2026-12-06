@@ -1,113 +1,114 @@
 # Rumah123 weekly IG posts — 2026-W49
 
-Generated 2026-12-05 20:41 UTC · provider `gemini` · model `gemini-3.5-flash` · 25 candidate stories → 3 posts · 6 LLM calls
+Generated 2026-12-06 02:14 UTC · provider `gemini` · model `gemini-3.5-flash` · 25 candidate stories → 3 posts · 4 LLM calls
 
-## Post 1: KUR Perumahan Tembus Rp32,05 Triliun!
+## Post 1: Kredit Program Perumahan Tembus Rp32,05 Triliun
 
 ![post 1 card](post-1.png)
 
-**Audience:** Pelaku UMKM dan pekerja informal pencari rumah  
-**Angle:** Program KUR Perumahan telah menyalurkan pembiayaan hingga Rp32,05 Triliun untuk 128.166 Debitur.  
-**Story:** [KUR Perumahan Salurkan Rp32,05 Triliun kepada 128.166 Debitur](https://news.google.com/rss/articles/CBMiZkFVX3lxTE1tLV9NbDlHQk1uTlF3UWhLNzFua0tNeEY5T1lEbGYzTUZoV05QZ3piajh1bUhjejM1eTVybmlPZDc2bVU1bDdweUNBWEEzWjZNTlA4QWJKeHNQcWh4N205RlJTekc3dw?oc=5) (cwibc.co.id, 2026-12-05)  
+**Audience:** First-time home buyers looking for government-backed housing finance  
+**Angle:** Penyaluran kredit program perumahan nasional yang mencapai Rp32,05 triliun menunjukkan komitmen pembiayaan rumah terjangkau masih terus berjalan pesat.  
+**Story:** [Penyaluran Kredit Program Perumahan Tembus Rp32,05 Triliun](https://news.google.com/rss/articles/CBMia0FVX3lxTE1WcHFybVdSNG45aXp5NnBRRGFrV0ZvaFJxM0FJZTg4LS05R0U2cGhwOWxYRGQ5YUdxSDhsOFVNUGFiYm13QW9mY1d0bjREMkJaV09ZbEVXaTNfOXVUcFlOQkVMc1hDVG5UN3hR?oc=5) (Limapagi, 2026-12-05)  
 **Checks:** ✅ passed validator after 1 attempt(s)
 
 **Caption**
 
 ```text
-Buka usaha sendiri tapi bingung cara punya rumah? 🏠
+Masih ragu manfaatin kredit program perumahan tahun ini? 🏠
 
-Program KUR Perumahan telah menyalurkan pembiayaan hingga Rp32,05 Triliun. Pembiayaan sektor perumahan ini sudah diterima oleh 128.166 debitur.
+Penyaluran Kredit Program Perumahan tercatat sudah tembus angka Rp32,05 triliun. Angka ini menunjukkan pembiayaan rumah terjangkau masih terus disalurkan buat pencari rumah.
 
-💼 Pembiayaan khusus sektor perumahan.
-📈 Alternatif pembiayaan bagi pelaku usaha.
+🔑 Akses pembiayaan rumah terjangkau terus berjalan
+📑 Peluang beli rumah pertama masih terbuka
+💡 Waktunya cek kesiapan berkas dan finansial
 
 Catatan: Program ini sudah terealisasi, cek detail resminya sebelum mengambil keputusan.
 
-Kalau ada dana lebih, kamu pilih yang mana? 🧐
-A. Tim kembangkan modal usaha dulu
-B. Tim langsung beli rumah impian
-Jawab A atau B dan tulis alasannya!
+Kalau mau mulai berburu rumah, kamu tim mana?
+A. Tim kumpulin DP dulu
+B. Tim langsung simulasi KPR
+Jawab A atau B beserta alasan kamu! 💬
 
-Kalau berguna, simpan postingan ini dan cek simulasi KPR di Rumah123 untuk hitung estimasi keuanganmu. 💡
+Kalau berguna, simpan postingan ini atau bagikan ke temanmu, dan cek simulasi KPR di Rumah123 agar tahu estimasi cicilanmu. 💡
 
-Sumber: cwibc.co.id, 05/12/2026
+Sumber: Limapagi, 05/12/2026
 
-#Rumah123 #KURPerumahan #InfoProperti #TipsKPR #RumahImpian
+#Rumah123 #KreditPerumahan #RumahPertama #InfoProperti #SimulasiKPR
 ```
 
-**Image brief:** A modern aesthetic piggy bank shaped like a small house placed beside a cozy architectural draft paper with warm natural lighting.  
-**Alt text:** Ilustrasi miniatur rumah kayu dengan celengan di atas meja kerja yang terang.
+**Image brief:** A minimalist miniature model house resting on top of neat stacks of Indonesian currency notes on a clean wooden desk surface.  
+**Alt text:** Miniatur rumah putih modern yang diletakkan di atas tumpukan uang kertas Rupiah di atas meja kayu.
 
-## Post 2: CIMB Niaga Waspadai Kredit Macet 2027
+## Post 2: Rumah Subsidi Makin Langka?
 
 ![post 2 card](post-2.png)
 
-**Audience:** Pembeli rumah kelas menengah dan pemilik KPR aktif  
-**Angle:** Pembeli kelas menengah perlu mengatur strategi keuangan untuk mengantisipasi risiko kredit macet KPR pada 2027.  
-**Story:** [Daya Beli Kelas Menengah Tertekan, CIMB Niaga Waspadai Lonjakan Kredit Macet KPR di 2027](https://news.google.com/rss/articles/CBMixAFBVV95cUxNYW9KVmZiQWdGODNBVTd1QlMzVVRSc1NxZFFTU2J3RHNVd216ckFkTWtaRUNaV2hURmdZX2VxOTZrY2ozUnhHTktJVUdoVGczdWZUWXJMWXIydFU2LWU3Wl93emhneVpWU2lWMGd5em9ocUQ1UkNaTkNhNTVZNWltaHBTWU1RVFNZTVNOdzRaUkluQXdfQlp4QTlVQzl0SHFMVmlSSmh5Nl9UMzJITFlhYXVmeEpMNDRMR2puazhFNmFMV3Zl?oc=5) (Kompas.com, 2026-12-05)  
-**Checks:** ✅ passed validator after 3 attempt(s)
-
-**Caption**
-
-```text
-Bayar KPR lancar, tapi dompet berasa makin tipis? 📉
-
-CIMB Niaga rencananya mewaspadai potensi lonjakan kredit macet KPR pada 2027 mendatang karena daya beli kelas menengah yang tertekan.
-
-💡 Evaluasi ulang pengeluaran bulanan secara berkala
-💡 Alokasikan dana cadangan khusus cicilan KPR
-💡 Cek kembali kemampuan finansial sebelum tambah KPR
-
-Catatan: Hal ini masih berupa langkah kewaspadaan proyeksi 2027 dan belum final, cek detail resminya sebelum mengambil keputusan.
-
-Strategi mana yang kamu pilih saat daya beli tertekan? 🧐
-A. Tim prioritaskan dana cadangan
-B. Tim fokus amankan cicilan
-Jawab A atau B beserta alasannya!
-
-Kalau berguna, simpan postingan ini atau bagikan ke temanmu, dan cek simulasi KPR di Rumah123 agar perencanaan keuangan tetap terjaga. 📲
-
-Sumber: Kompas.com, 05/12/2026
-
-#Rumah123 #TipsKPR #KeuanganKPR #KelasMenengah #InfoProperti
-```
-
-**Image brief:** A cozy living room setting with a piggy bank, calculator, and house keys neatly organized on a wooden desk with soft lighting.  
-**Alt text:** Ilustrasi celengan, kalkulator, dan kunci rumah di atas meja kayu untuk pembahasan perencanaan KPR.
-
-## Post 3: Bank BPD Bali Tambah Kuota Kredit
-
-![post 3 card](post-3.png)
-
-**Audience:** Pencari rumah dan debitur perumahan di Bali  
-**Angle:** Bank BPD Bali menambah alokasi kuota kredit perumahan menjadi Rp500 miliar untuk tahun 2027.  
-**Story:** [Bank BPD Bali tambah kuota kredit perumahan 2027 jadi Rp500 miliar](https://news.google.com/rss/articles/CBMirAFBVV95cUxQWUFqU0tyMWlTX2VYc3JMNDREbUNVUjJMZldQcUZneWt1YWhfRm1Zd3gtdDRUeThtNnRReVlZdGdmNkFQZkZhYlZ6S0hWT3R2RVFiaXZGSkpMM2QtR1NXQkt3YmhfNnpzUHVtcGpFc0lZXzM3anZGM0RNMG9ETFVlSTJCbW91ckdMclRDcXpwdGpWUi1IRjVkbTBpMU5jVm9kR3NYVmdiMUhDY1du0gGvAUFVX3lxTE5GanBhLVNHaVhUbmVTdnd6VEg5RWEyZE0xSXVxYVlPc1hKeXBHb3dvWHlJX0VJcnFtN2NfUzFVQ0c0SW92NmNHRXVBOTExdE16QnZWU2ZzZGpFd1lvcnhuSG5zQ1hPeWFmbHdhVEd5YnQzLTgtM3VRbFJWRFBRM0R4bjRKcGlXZzRLNjFoZFBXbUtCalo3UXhYRDBxVzItLVFjT3JmZ3hQQXB6RXFSWE0?oc=5) (ANTARA News, 2026-12-05)  
+**Audience:** Low-to-middle income buyers planning to buy subsidized housing  
+**Angle:** Pemerintah sedang menyiapkan skema baru pembiayaan rumah subsidi untuk tahun 2027 guna mengantisipasi kelangkaan pasokan unit.  
+**Story:** [Rumah Subsidi Makin Langka, Pusat Godok Skema Baru untuk 2027](https://news.google.com/rss/articles/CBMioAFBVV95cUxQZ1dvQjh6d3RFYzJrTk9DS25YaDYtTXlDZVlGM0Y0bExjOGx0Qi1LN3cyRV9hb2VLQ1FRZjg3LVNnVkxaSTZlX1J2SnA2WWFZQXRId193OGRrR1llTnlRZWh4TnlsOEZmS0ZoY21CVm80bW1lYmhMQXVHenl4cFVTMll5anJVbUdvSUhHZGUzOW9NTWhzeU1HS0tGSjJ4czdh?oc=5) (NUSABALI.com, 2026-12-05)  
 **Checks:** ✅ passed validator after 1 attempt(s)
 
 **Caption**
 
 ```text
-Niat punya rumah di Bali tahun 2027 bisa makin dekat nih! 🏠
+Berburu rumah subsidi belakangan ini terasa makin menantang ya? 🏠
 
-Bank BPD Bali berencana menambah alokasi kuota kredit perumahan untuk tahun 2027 mendatang hingga mencapai Rp500 miliar.
+Pasokan rumah subsidi dilaporkan semakin langka. Mengantisipasi hal ini, pemerintah pusat sedang menggodok skema baru pembiayaan hunian untuk tahun 2027.
 
-💡 Opsi pembiayaan rumah di Bali makin luas
-📅 Kuota dana disiapkan untuk tahun 2027
-📋 Waktu yang pas buat mulai siapkan DP
+📌 Pantau perkembangan update resmi pemerintah.
+📌 Siapkan kelengkapan syarat KPR dari sekarang.
+📌 Hitung kembali opsi tabungan hunian kamu.
 
-Catatan: Kebijakan ini masih bersifat rencana untuk tahun 2027, cek detail resminya sebelum mengambil keputusan.
+Catatan: Skema ini masih digodok dan belum final, cek detail resminya sebelum mengambil keputusan.
 
-Kalau kuota KPR makin banyak, kamu lebih pilih mana? 🏡
-A. Tim Rumah Siap Huni
-B. Tim Bangun Sendiri
-Jawab A atau B beserta alasannya!
+Kalau berencana ambil rumah subsidi, kamu tim yang mana?
+A. Tim buru unit yang ada sekarang.
+B. Tim tunggu skema baru 2027.
+Jawab A atau B dan berikan alasanmu! 💬
 
-Kalau berguna, simpan postingan ini atau bagikan ke temanmu, lalu cek simulasi KPR di Rumah123 untuk hitung estimasi cicilanmu! 📲
+Kalau berguna, simpan postingan ini, bagikan ke temanmu, atau mulai cari properti impian di Rumah123! ✨
 
-Sumber: ANTARA News, 05/12/2026
+Sumber: NUSABALI.com, 05/12/2026
 
-#Rumah123 #KPRBali #RumahBali #InfoKPR #CariRumah
+#Rumah123 #RumahSubsidi #InfoKPR #CariRumah #InfoProperti
 ```
 
-**Image brief:** A serene modern Balinese style house surrounded by lush tropical greenery under bright daylight.  
-**Alt text:** Foto rumah bernuansa tradisional Bali dengan taman hijau dan atap khas Bali di bawah sinar matahari.
+**Image brief:** A minimalist miniature house model sitting on top of a wooden piggy bank filled with coins, set against a clean bright studio background.  
+**Alt text:** Maket rumah kecil bernuansa kayu di atas tabungan koin dengan latar belakang studio terang.
+
+## Post 3: Pembiayaan Rumah UMKM Tembus Rp1,65 T
+
+![post 3 card](post-3.png)
+
+**Audience:** Small business owners (UMKM) looking for home financing options  
+**Angle:** Pelaku usaha mikro, kecil, dan menengah memiliki akses pembiayaan perumahan syariah yang terealisasi hingga Rp1,65 triliun.  
+**Story:** [Pembiayaan Kredit Perumahan Pelaku UMKM BSI Tembus Rp1,65 Triliun](https://news.google.com/rss/articles/CBMiqwFBVV95cUxQM2tjUjU4UDBNaWFYLTlUYVNSSk1NZkhVZWE0b25PTG9YeXQ3eU10dzFRbjRCVXc0WXUweGdSWmVtdTA2TU9ZTk1WcjEwbmc5LWRGc2NRT01WYjQ2R2ZZaHBGdkwzUnRaenRhNTJxbDA1bHFYMXQ2cDlwZDFHZTUtbXpOWlQwbmxrSXl4cnNoRTAtbnpvaEV6bThNYWttTWZycG9MNEFiOTZOU2_SAbIBQVVfeXFMTUlNQnVpdzZFdy10OTNSUDJ2RUQ0V2p4cDdPWDZuUDAtWHNoRWZjb0NrVlpKa3I1RDRmZks1V2V2NWdqSmFqVmRwU1J4cjNzMzQwQ295YUJSaHdBMlM3MDhrV2dOTzZYb09PNlpfN2dhSEdzaG5LVkcyeGE4Q2VnUUlPUnhrYnJqRVllY180YXVMcktqRFQwZUwycEVyUUlyRDg3MFBZdGZXQml4cjQ4bDVrdw?oc=5) (Langit7.id, 2026-12-05)  
+**Checks:** ✅ passed validator after 1 attempt(s)
+
+**Caption**
+
+```text
+Siapa bilang punya usaha sendiri susah dapat pembiayaan rumah? 🏠
+
+BSI mencatat realisasi pembiayaan kredit perumahan untuk pelaku UMKM berhasil menembus Rp1,65 triliun.
+
+• 💼 Akses pembiayaan rumah untuk pelaku UMKM kian terbuka
+• 📝 Rapikan pencatatan keuangan usaha dari sekarang
+• 🔍 Pilih skema pembiayaan yang pas untuk usahamu
+
+Catatan: Berita ini bersifat final, cek detail resminya sebelum mengambil keputusan.
+
+Sebagai pelaku usaha, mana fokus utama kamu saat ini? 🧐
+A. Tim Rapikan Laporan Keuangan
+B. Tim Cari Properti Impian
+Jawab A atau B beserta alasannya!
+
+Kalau berguna, simpan postingan ini, bagikan ke sesama pejuang usaha, dan cek simulasi KPR di Rumah123 ya! 💡
+
+Sumber: Langit7.id, 05/12/2026
+
+#Rumah123 #KPRUMKM #PembiayaanRumah #InfoKPR #PropertiIndonesia
+```
+
+**Image brief:** A cozy modern home office setup with a notebook, pen, laptop, and a miniature house model placed on a clean wooden desk.  
+**Alt text:** Meja kerja kayu bersih berisi buku catatan usaha, laptop, dan miniatur rumah model modern.

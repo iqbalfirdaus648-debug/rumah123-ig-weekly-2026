@@ -1,114 +1,116 @@
 # Rumah123 weekly IG posts — 2026-W49
 
-Generated 2026-12-06 02:14 UTC · provider `gemini` · model `gemini-3.5-flash` · 25 candidate stories → 3 posts · 4 LLM calls
+Generated 2026-12-06 02:22 UTC · provider `gemini` · model `gemini-3.5-flash` · 25 candidate stories → 3 posts · 4 LLM calls
 
-## Post 1: Kredit Program Perumahan Tembus Rp32,05 Triliun
+## Post 1: BTN Siapkan KPR Tenor 40 Tahun
 
 ![post 1 card](post-1.png)
 
-**Audience:** First-time home buyers looking for government-backed housing finance  
-**Angle:** Penyaluran kredit program perumahan nasional yang mencapai Rp32,05 triliun menunjukkan komitmen pembiayaan rumah terjangkau masih terus berjalan pesat.  
-**Story:** [Penyaluran Kredit Program Perumahan Tembus Rp32,05 Triliun](https://news.google.com/rss/articles/CBMia0FVX3lxTE1WcHFybVdSNG45aXp5NnBRRGFrV0ZvaFJxM0FJZTg4LS05R0U2cGhwOWxYRGQ5YUdxSDhsOFVNUGFiYm13QW9mY1d0bjREMkJaV09ZbEVXaTNfOXVUcFlOQkVMc1hDVG5UN3hR?oc=5) (Limapagi, 2026-12-05)  
+**Audience:** Masyarakat Manggarai dan Pembeli Rumah Pertama  
+**Angle:** Opsi KPR hingga 40 tahun dari BTN dapat menekan cicilan bulanan sehingga hunian lebih terjangkau.  
+**Story:** [BTN Siapkan KPR hingga 40 Tahun untuk Hunian Masyarakat Manggarai](https://news.google.com/rss/articles/CBMiZkFVX3lxTE9ZdUhVZGRvWTdyNFNPS3Njd3dhd212aFFvWUxySnd6eUxUeWFCT3hLQUJROWVfYnVJQjNubnJFdGJ6YmlhUmh4T3N6NDdodzZKSW9vcTVtRU5Zb3JzdUwxZHBiRGE5Zw?oc=5) (TradingView, 2026-12-05)  
 **Checks:** ✅ passed validator after 1 attempt(s)
 
 **Caption**
 
 ```text
-Masih ragu manfaatin kredit program perumahan tahun ini? 🏠
+Bayangin punya rumah dengan opsi KPR tenor 40 tahun! 🏡
 
-Penyaluran Kredit Program Perumahan tercatat sudah tembus angka Rp32,05 triliun. Angka ini menunjukkan pembiayaan rumah terjangkau masih terus disalurkan buat pencari rumah.
+BTN rencananya menyiapkan program KPR hingga 40 tahun yang ditujukan untuk hunian masyarakat Manggarai.
 
-🔑 Akses pembiayaan rumah terjangkau terus berjalan
-📑 Peluang beli rumah pertama masih terbuka
-💡 Waktunya cek kesiapan berkas dan finansial
+💡 Potensi cicilan bulanan jadi lebih ringan.
+💡 Akses hunian makin terbuka untuk pembeli rumah pertama.
+💡 Opsi tenor ekstra panjang mencapai 40 tahun.
 
-Catatan: Program ini sudah terealisasi, cek detail resminya sebelum mengambil keputusan.
+Catatan: Program ini masih rencananya disiapkan, cek detail resminya sebelum mengambil keputusan.
 
-Kalau mau mulai berburu rumah, kamu tim mana?
-A. Tim kumpulin DP dulu
-B. Tim langsung simulasi KPR
-Jawab A atau B beserta alasan kamu! 💬
+Kalau opsi ini resmi rilis, kamu bakal pilih mana? 🤔
+A. Tim Tenor Panjang: Cicilan bulanan terasa lebih ringan
+B. Tim Tenor Standar: Cepat lunas walau cicilan lebih besar
+Jawab A atau B beserta alasan kamu.
 
-Kalau berguna, simpan postingan ini atau bagikan ke temanmu, dan cek simulasi KPR di Rumah123 agar tahu estimasi cicilanmu. 💡
+Kalau berguna, simpan postingan ini dan bagikan ke temanmu yang mau simulasi KPR di Rumah123! 📲
 
-Sumber: Limapagi, 05/12/2026
+Sumber: TradingView, 05/12/2026
 
-#Rumah123 #KreditPerumahan #RumahPertama #InfoProperti #SimulasiKPR
+#Rumah123 #KPRBTN #InfoKPR #RumahPertama #Manggarai
 ```
 
-**Image brief:** A minimalist miniature model house resting on top of neat stacks of Indonesian currency notes on a clean wooden desk surface.  
-**Alt text:** Miniatur rumah putih modern yang diletakkan di atas tumpukan uang kertas Rupiah di atas meja kayu.
+**Image brief:** Minimalist modern 3D illustration of a cozy family home with subtle calendar line art in the background, set in warm welcoming colors without text, logos, or faces.  
+**Alt text:** Ilustrasi 3D rumah modern dengan nuansa warna hangat yang mewakili hunian impian.
 
-## Post 2: Rumah Subsidi Makin Langka?
+## Post 2: Peluang Rumah Subsidi untuk Pegawai PNM
 
 ![post 2 card](post-2.png)
 
-**Audience:** Low-to-middle income buyers planning to buy subsidized housing  
-**Angle:** Pemerintah sedang menyiapkan skema baru pembiayaan rumah subsidi untuk tahun 2027 guna mengantisipasi kelangkaan pasokan unit.  
-**Story:** [Rumah Subsidi Makin Langka, Pusat Godok Skema Baru untuk 2027](https://news.google.com/rss/articles/CBMioAFBVV95cUxQZ1dvQjh6d3RFYzJrTk9DS25YaDYtTXlDZVlGM0Y0bExjOGx0Qi1LN3cyRV9hb2VLQ1FRZjg3LVNnVkxaSTZlX1J2SnA2WWFZQXRId193OGRrR1llTnlRZWh4TnlsOEZmS0ZoY21CVm80bW1lYmhMQXVHenl4cFVTMll5anJVbUdvSUhHZGUzOW9NTWhzeU1HS0tGSjJ4czdh?oc=5) (NUSABALI.com, 2026-12-05)  
+**Audience:** Pegawai PNM  
+**Angle:** Pegawai PNM memiliki akses khusus untuk memiliki rumah subsidi melalui skema kemitraan BP Tapera dan BRI.  
+**Story:** [BP Tapera dan BRI Buka Peluang Pegawai PNM Miliki Rumah Subsidi](https://news.google.com/rss/articles/CBMilwFBVV95cUxPeTQ1VlMzSk5rdVVOQXZpOFRVODFOSXBsdVFnZmh4VjRvemVvT2pPc3hDVUVoRFFPOFhJQWNkSnhSWDdPT0JfZkNqTS1SQTRlVjJJSHItaWszWkFfdTZfTHdQUUUzOHJtV0oxZXNfZXVZXzF1bF9ITnlXNUdpd0QxTG1aejExSU5VVUZmazdMWldqRVNjazRz?oc=5) (Indonesia Housing, 2026-12-05)  
 **Checks:** ✅ passed validator after 1 attempt(s)
 
 **Caption**
 
 ```text
-Berburu rumah subsidi belakangan ini terasa makin menantang ya? 🏠
+Pegawai PNM mana suaranya, siap punya rumah sendiri? 🏠
 
-Pasokan rumah subsidi dilaporkan semakin langka. Mengantisipasi hal ini, pemerintah pusat sedang menggodok skema baru pembiayaan hunian untuk tahun 2027.
+BP Tapera dan BRI berencana membuka peluang kepemilikan rumah subsidi khusus bagi pegawai PNM.
 
-📌 Pantau perkembangan update resmi pemerintah.
-📌 Siapkan kelengkapan syarat KPR dari sekarang.
-📌 Hitung kembali opsi tabungan hunian kamu.
+- 🏢 Peluang akses kepemilikan rumah subsidi
+- 🤝 Skema kemitraan BP Tapera dan BRI
+- 📋 Khusus ditujukan bagi pegawai PNM
 
-Catatan: Skema ini masih digodok dan belum final, cek detail resminya sebelum mengambil keputusan.
+Catatan: Rencana program ini masih belum final, cek detail resminya sebelum mengambil keputusan.
 
-Kalau berencana ambil rumah subsidi, kamu tim yang mana?
-A. Tim buru unit yang ada sekarang.
-B. Tim tunggu skema baru 2027.
-Jawab A atau B dan berikan alasanmu! 💬
+Kalau program ini berjalan, kamu milih mana? 💭
+A. Tim Hunian Pinggir Kota
+B. Tim Hunian Dekat Kerja
+Jawab A atau B dan tulis alasanmu!
 
-Kalau berguna, simpan postingan ini, bagikan ke temanmu, atau mulai cari properti impian di Rumah123! ✨
+Kalau berguna, simpan postingan ini, bagikan ke rekan kerja, dan mulai cari properti impianmu di Rumah123! 📲
 
-Sumber: NUSABALI.com, 05/12/2026
+Sumber: Indonesia Housing, 05/12/2026
 
-#Rumah123 #RumahSubsidi #InfoKPR #CariRumah #InfoProperti
+#Rumah123 #RumahSubsidi #BPTapera #BankBRI #PegawaiPNM #InfoProperti
 ```
 
-**Image brief:** A minimalist miniature house model sitting on top of a wooden piggy bank filled with coins, set against a clean bright studio background.  
-**Alt text:** Maket rumah kecil bernuansa kayu di atas tabungan koin dengan latar belakang studio terang.
+**Image brief:** A cozy modern architectural miniature house model placed on a neat desk with a notebook and pen.  
+**Alt text:** Ilustrasi maket rumah kecil modern di atas meja kerja yang rapi.
 
-## Post 3: Pembiayaan Rumah UMKM Tembus Rp1,65 T
+## Post 3: 378 Rumah Baru Diserahkan di Sultra!
 
 ![post 3 card](post-3.png)
 
-**Audience:** Small business owners (UMKM) looking for home financing options  
-**Angle:** Pelaku usaha mikro, kecil, dan menengah memiliki akses pembiayaan perumahan syariah yang terealisasi hingga Rp1,65 triliun.  
-**Story:** [Pembiayaan Kredit Perumahan Pelaku UMKM BSI Tembus Rp1,65 Triliun](https://news.google.com/rss/articles/CBMiqwFBVV95cUxQM2tjUjU4UDBNaWFYLTlUYVNSSk1NZkhVZWE0b25PTG9YeXQ3eU10dzFRbjRCVXc0WXUweGdSWmVtdTA2TU9ZTk1WcjEwbmc5LWRGc2NRT01WYjQ2R2ZZaHBGdkwzUnRaenRhNTJxbDA1bHFYMXQ2cDlwZDFHZTUtbXpOWlQwbmxrSXl4cnNoRTAtbnpvaEV6bThNYWttTWZycG9MNEFiOTZOU2_SAbIBQVVfeXFMTUlNQnVpdzZFdy10OTNSUDJ2RUQ0V2p4cDdPWDZuUDAtWHNoRWZjb0NrVlpKa3I1RDRmZks1V2V2NWdqSmFqVmRwU1J4cjNzMzQwQ295YUJSaHdBMlM3MDhrV2dOTzZYb09PNlpfN2dhSEdzaG5LVkcyeGE4Q2VnUUlPUnhrYnJqRVllY180YXVMcktqRFQwZUwycEVyUUlyRDg3MFBZdGZXQml4cjQ4bDVrdw?oc=5) (Langit7.id, 2026-12-05)  
+**Audience:** Masyarakat umum di Sulawesi Tenggara dan Anggota PNPP  
+**Angle:** Penyerahan 378 unit rumah baru di Sultra menambah pasokan hunian siap huni bagi masyarakat setempat.  
+**Story:** [Dukung Asta Cita Presiden Prabowo sebagai Prioritas Nasional, Polri Serahkan 378 Unit Perumahan bagi PNPP dan Masyarakat di Sultra](https://news.google.com/rss/articles/CBMi_wFBVV95cUxOUDVTM3h2SFpjQjNqcFp1T2JzN015c0ZLbWw3dkUtT0txaVFZWW45UnJfQ3Vtb3NKS05abThLZkRsclJ6R0JfODFxU1ZKMjBiZWRheFB5Z2c0XzA3ZTJsTnhuUEdhdGxsejdlRGlPT0NUaXVGQmFBemU2TjM4SWwyRmNFLTNodGVLSTVxV3dyZDRPVkxkVkQ4Vjl4ZXZPTVdaUEdHZlk0VDlFcmtXaW1PbXc3ZjBlR0lwamhfQlhPMWhROVQtaFhkdEpqVmR3Rm9Md2Q0cVVJVDRETkw4Y1RqcWttWGdJWFdMVDZrUVVid3pnN0Rmb2hHN3Byb0NKX0E?oc=5) (Tribratanews, 2026-12-05)  
 **Checks:** ✅ passed validator after 1 attempt(s)
 
 **Caption**
 
 ```text
-Siapa bilang punya usaha sendiri susah dapat pembiayaan rumah? 🏠
+Kabar baik buat kamu yang lagi nyari rumah di Sultra! 🏠
 
-BSI mencatat realisasi pembiayaan kredit perumahan untuk pelaku UMKM berhasil menembus Rp1,65 triliun.
+Polri resmi menyerahkan 378 unit perumahan bagi PNPP dan masyarakat di Sulawesi Tenggara. Langkah penyerahan ini dilakukan guna mendukung Asta Cita Presiden Prabowo sebagai Prioritas Nasional.
 
-• 💼 Akses pembiayaan rumah untuk pelaku UMKM kian terbuka
-• 📝 Rapikan pencatatan keuangan usaha dari sekarang
-• 🔍 Pilih skema pembiayaan yang pas untuk usahamu
+📍 Pasokan hunian di wilayah Sultra resmi bertambah
+🔑 Akses rumah siap huni terbuka bagi PNPP dan warga
+🏠 Opsi pilihan tempat tinggal jadi makin beragam
 
-Catatan: Berita ini bersifat final, cek detail resminya sebelum mengambil keputusan.
+Catatan: Penyerahan 378 unit rumah ini sudah dilakukan secara resmi. Cek detail resminya sebelum mengambil keputusan.
 
-Sebagai pelaku usaha, mana fokus utama kamu saat ini? 🧐
-A. Tim Rapikan Laporan Keuangan
-B. Tim Cari Properti Impian
+Kalau ada kesempatan punya rumah di Sultra, kamu pilih yang mana? 🤔
+
+A. Rumah dekat pusat kota
+B. Rumah di pinggir kota
+
 Jawab A atau B beserta alasannya!
 
-Kalau berguna, simpan postingan ini, bagikan ke sesama pejuang usaha, dan cek simulasi KPR di Rumah123 ya! 💡
+Kalau berguna, simpan postingan ini atau bagikan ke temanmu, dan simulasi KPR kamu di Rumah123 biar makin siap! 📑
 
-Sumber: Langit7.id, 05/12/2026
+Sumber: Tribratanews, 05/12/2026
 
-#Rumah123 #KPRUMKM #PembiayaanRumah #InfoKPR #PropertiIndonesia
+#Rumah123 #InfoProperti #RumahSultra #PerumahanPolri #HunianMasyarakat
 ```
 
-**Image brief:** A cozy modern home office setup with a notebook, pen, laptop, and a miniature house model placed on a clean wooden desk.  
-**Alt text:** Meja kerja kayu bersih berisi buku catatan usaha, laptop, dan miniatur rumah model modern.
+**Image brief:** A neat modern residential complex with clean row houses and paved roads under a clear blue sky.  
+**Alt text:** Deretan rumah baru berdesain modern minimalis di area perumahan yang rapi dan bersih.

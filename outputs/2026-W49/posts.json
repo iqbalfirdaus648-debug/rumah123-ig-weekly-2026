@@ -1,7 +1,7 @@
 {
   "meta": {
     "week": "2026-W49",
-    "generated_at": "2026-12-06 02:14 UTC",
+    "generated_at": "2026-12-06 02:22 UTC",
     "provider": "gemini",
     "model": "gemini-3.5-flash",
     "note": null,
@@ -11,46 +11,50 @@
   "posts": [
     {
       "post": {
-        "hook": "Masih ragu manfaatin kredit program perumahan tahun ini? 🏠",
-        "caption": "Masih ragu manfaatin kredit program perumahan tahun ini? 🏠\n\nPenyaluran Kredit Program Perumahan tercatat sudah tembus angka Rp32,05 triliun. Angka ini menunjukkan pembiayaan rumah terjangkau masih terus disalurkan buat pencari rumah.\n\n🔑 Akses pembiayaan rumah terjangkau terus berjalan\n📑 Peluang beli rumah pertama masih terbuka\n💡 Waktunya cek kesiapan berkas dan finansial\n\nCatatan: Program ini sudah terealisasi, cek detail resminya sebelum mengambil keputusan.\n\nKalau mau mulai berburu rumah, kamu tim mana?\nA. Tim kumpulin DP dulu\nB. Tim langsung simulasi KPR\nJawab A atau B beserta alasan kamu! 💬\n\nKalau berguna, simpan postingan ini atau bagikan ke temanmu, dan cek simulasi KPR di Rumah123 agar tahu estimasi cicilanmu. 💡\n\nSumber: Limapagi, 05/12/2026",
+        "hook": "Bayangin punya rumah dengan opsi KPR tenor 40 tahun! 🏡",
+        "caption": "Bayangin punya rumah dengan opsi KPR tenor 40 tahun! 🏡\n\nBTN rencananya menyiapkan program KPR hingga 40 tahun yang ditujukan untuk hunian masyarakat Manggarai.\n\n💡 Potensi cicilan bulanan jadi lebih ringan.\n💡 Akses hunian makin terbuka untuk pembeli rumah pertama.\n💡 Opsi tenor ekstra panjang mencapai 40 tahun.\n\nCatatan: Program ini masih rencananya disiapkan, cek detail resminya sebelum mengambil keputusan.\n\nKalau opsi ini resmi rilis, kamu bakal pilih mana? 🤔\nA. Tim Tenor Panjang: Cicilan bulanan terasa lebih ringan\nB. Tim Tenor Standar: Cepat lunas walau cicilan lebih besar\nJawab A atau B beserta alasan kamu.\n\nKalau berguna, simpan postingan ini dan bagikan ke temanmu yang mau simulasi KPR di Rumah123! 📲\n\nSumber: TradingView, 05/12/2026",
         "hashtags": [
           "#Rumah123",
-          "#KreditPerumahan",
+          "#KPRBTN",
+          "#InfoKPR",
           "#RumahPertama",
-          "#InfoProperti",
-          "#SimulasiKPR"
+          "#Manggarai"
         ],
-        "headline": "Kredit Program Perumahan Tembus Rp32,05 Triliun",
-        "subheadline": "Pembiayaan rumah terjangkau terus disalurkan untuk masyarakat.",
-        "image_brief": "A minimalist miniature model house resting on top of neat stacks of Indonesian currency notes on a clean wooden desk surface.",
-        "alt_text": "Miniatur rumah putih modern yang diletakkan di atas tumpukan uang kertas Rupiah di atas meja kayu.",
+        "headline": "BTN Siapkan KPR Tenor 40 Tahun",
+        "subheadline": "Rencananya ditujukan untuk hunian masyarakat Manggarai agar cicilan lebih terjangkau.",
+        "image_brief": "Minimalist modern 3D illustration of a cozy family home with subtle calendar line art in the background, set in warm welcoming colors without text, logos, or faces.",
+        "alt_text": "Ilustrasi 3D rumah modern dengan nuansa warna hangat yang mewakili hunian impian.",
         "facts_used": [
-          "Penyaluran Kredit Program Perumahan Tembus Rp32,05 Triliun"
+          "BTN siapkan KPR hingga 40 Tahun",
+          "Program ditujukan untuk hunian masyarakat Manggarai",
+          "Tenor KPR mencapai hingga 40 Tahun"
         ]
       },
       "story": {
-        "id": "51b33b9e80",
-        "title": "Penyaluran Kredit Program Perumahan Tembus Rp32,05 Triliun",
-        "source": "Limapagi",
+        "id": "32c35cc12a",
+        "title": "BTN Siapkan KPR hingga 40 Tahun untuk Hunian Masyarakat Manggarai",
+        "source": "TradingView",
         "published": "2026-12-05",
-        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1WcHFybVdSNG45aXp5NnBRRGFrV0ZvaFJxM0FJZTg4LS05R0U2cGhwOWxYRGQ5YUdxSDhsOFVNUGFiYm13QW9mY1d0bjREMkJaV09ZbEVXaTNfOXVUcFlOQkVMc1hDVG5UN3hR?oc=5",
-        "text": "Penyaluran Kredit Program Perumahan Tembus Rp32,05 Triliun"
+        "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9ZdUhVZGRvWTdyNFNPS3Njd3dhd212aFFvWUxySnd6eUxUeWFCT3hLQUJROWVfYnVJQjNubnJFdGJ6YmlhUmh4T3N6NDdodzZKSW9vcTVtRU5Zb3JzdUwxZHBiRGE5Zw?oc=5",
+        "text": "BTN Siapkan KPR hingga 40 Tahun untuk Hunian Masyarakat Manggarai"
       },
       "pick": {
-        "id": "51b33b9e80",
-        "audience": "First-time home buyers looking for government-backed housing finance",
-        "angle": "Penyaluran kredit program perumahan nasional yang mencapai Rp32,05 triliun menunjukkan komitmen pembiayaan rumah terjangkau masih terus berjalan pesat.",
-        "status": "final",
+        "id": "32c35cc12a",
+        "audience": "Masyarakat Manggarai dan Pembeli Rumah Pertama",
+        "angle": "Opsi KPR hingga 40 tahun dari BTN dapat menekan cicilan bulanan sehingga hunian lebih terjangkau.",
+        "status": "planned",
         "key_facts": [
-          "Penyaluran Kredit Program Perumahan Tembus Rp32,05 Triliun"
+          "BTN siapkan KPR hingga 40 Tahun",
+          "Program ditujukan untuk hunian masyarakat Manggarai",
+          "Tenor KPR mencapai hingga 40 Tahun"
         ],
         "scores": {
           "impact": 4,
           "freshness": 5,
-          "fact_richness": 4,
-          "brand_safety": 5
+          "fact_richness": 3,
+          "brand_safety": 4
         },
-        "why": "Memberikan angka realisasi pembiayaan perumahan program pemerintah secara agregat yang kredibel dan bebas dari promosi satu pihak."
+        "why": "Menawarkan skema pembiayaan KPR tenor panjang 40 tahun yang berdampak langsung pada keterjangkauan angsuran konsumen."
       },
       "valid": true,
       "problems": [],
@@ -64,48 +68,51 @@
     },
     {
       "post": {
-        "hook": "Berburu rumah subsidi belakangan ini terasa makin menantang ya? 🏠",
-        "caption": "Berburu rumah subsidi belakangan ini terasa makin menantang ya? 🏠\n\nPasokan rumah subsidi dilaporkan semakin langka. Mengantisipasi hal ini, pemerintah pusat sedang menggodok skema baru pembiayaan hunian untuk tahun 2027.\n\n📌 Pantau perkembangan update resmi pemerintah.\n📌 Siapkan kelengkapan syarat KPR dari sekarang.\n📌 Hitung kembali opsi tabungan hunian kamu.\n\nCatatan: Skema ini masih digodok dan belum final, cek detail resminya sebelum mengambil keputusan.\n\nKalau berencana ambil rumah subsidi, kamu tim yang mana?\nA. Tim buru unit yang ada sekarang.\nB. Tim tunggu skema baru 2027.\nJawab A atau B dan berikan alasanmu! 💬\n\nKalau berguna, simpan postingan ini, bagikan ke temanmu, atau mulai cari properti impian di Rumah123! ✨\n\nSumber: NUSABALI.com, 05/12/2026",
+        "hook": "Pegawai PNM mana suaranya, siap punya rumah sendiri? 🏠",
+        "caption": "Pegawai PNM mana suaranya, siap punya rumah sendiri? 🏠\n\nBP Tapera dan BRI berencana membuka peluang kepemilikan rumah subsidi khusus bagi pegawai PNM.\n\n- 🏢 Peluang akses kepemilikan rumah subsidi\n- 🤝 Skema kemitraan BP Tapera dan BRI\n- 📋 Khusus ditujukan bagi pegawai PNM\n\nCatatan: Rencana program ini masih belum final, cek detail resminya sebelum mengambil keputusan.\n\nKalau program ini berjalan, kamu milih mana? 💭\nA. Tim Hunian Pinggir Kota\nB. Tim Hunian Dekat Kerja\nJawab A atau B dan tulis alasanmu!\n\nKalau berguna, simpan postingan ini, bagikan ke rekan kerja, dan mulai cari properti impianmu di Rumah123! 📲\n\nSumber: Indonesia Housing, 05/12/2026",
         "hashtags": [
           "#Rumah123",
           "#RumahSubsidi",
-          "#InfoKPR",
-          "#CariRumah",
+          "#BPTapera",
+          "#BankBRI",
+          "#PegawaiPNM",
           "#InfoProperti"
         ],
-        "headline": "Rumah Subsidi Makin Langka?",
-        "subheadline": "Pemerintah sedang menggodok skema baru pembiayaan untuk tahun 2027.",
-        "image_brief": "A minimalist miniature house model sitting on top of a wooden piggy bank filled with coins, set against a clean bright studio background.",
-        "alt_text": "Maket rumah kecil bernuansa kayu di atas tabungan koin dengan latar belakang studio terang.",
+        "headline": "Peluang Rumah Subsidi untuk Pegawai PNM",
+        "subheadline": "BP Tapera dan BRI siapkan rencana kerja sama kepemilikan rumah.",
+        "image_brief": "A cozy modern architectural miniature house model placed on a neat desk with a notebook and pen.",
+        "alt_text": "Ilustrasi maket rumah kecil modern di atas meja kerja yang rapi.",
         "facts_used": [
-          "Rumah Subsidi Makin Langka",
-          "Pusat Godok Skema Baru untuk 2027"
+          "BP Tapera dan BRI membuka peluang kepemilikan rumah subsidi",
+          "Program ditujukan bagi Pegawai PNM",
+          "Kerja sama melibatkan BP Tapera dan BRI"
         ]
       },
       "story": {
-        "id": "035fb47037",
-        "title": "Rumah Subsidi Makin Langka, Pusat Godok Skema Baru untuk 2027",
-        "source": "NUSABALI.com",
+        "id": "121cb2e6b3",
+        "title": "BP Tapera dan BRI Buka Peluang Pegawai PNM Miliki Rumah Subsidi",
+        "source": "Indonesia Housing",
         "published": "2026-12-05",
-        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQZ1dvQjh6d3RFYzJrTk9DS25YaDYtTXlDZVlGM0Y0bExjOGx0Qi1LN3cyRV9hb2VLQ1FRZjg3LVNnVkxaSTZlX1J2SnA2WWFZQXRId193OGRrR1llTnlRZWh4TnlsOEZmS0ZoY21CVm80bW1lYmhMQXVHenl4cFVTMll5anJVbUdvSUhHZGUzOW9NTWhzeU1HS0tGSjJ4czdh?oc=5",
-        "text": "Rumah Subsidi Makin Langka, Pusat Godok Skema Baru untuk 2027"
+        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPeTQ1VlMzSk5rdVVOQXZpOFRVODFOSXBsdVFnZmh4VjRvemVvT2pPc3hDVUVoRFFPOFhJQWNkSnhSWDdPT0JfZkNqTS1SQTRlVjJJSHItaWszWkFfdTZfTHdQUUUzOHJtV0oxZXNfZXVZXzF1bF9ITnlXNUdpd0QxTG1aejExSU5VVUZmazdMWldqRVNjazRz?oc=5",
+        "text": "BP Tapera dan BRI Buka Peluang Pegawai PNM Miliki Rumah Subsidi"
       },
       "pick": {
-        "id": "035fb47037",
-        "audience": "Low-to-middle income buyers planning to buy subsidized housing",
-        "angle": "Pemerintah sedang menyiapkan skema baru pembiayaan rumah subsidi untuk tahun 2027 guna mengantisipasi kelangkaan pasokan unit.",
+        "id": "121cb2e6b3",
+        "audience": "Pegawai PNM",
+        "angle": "Pegawai PNM memiliki akses khusus untuk memiliki rumah subsidi melalui skema kemitraan BP Tapera dan BRI.",
         "status": "planned",
         "key_facts": [
-          "Rumah Subsidi Makin Langka",
-          "Pusat Godok Skema Baru untuk 2027"
+          "BP Tapera dan BRI membuka peluang kepemilikan rumah subsidi",
+          "Program ditujukan bagi Pegawai PNM",
+          "Kerja sama melibatkan BP Tapera dan BRI"
         ],
         "scores": {
-          "impact": 5,
+          "impact": 4,
           "freshness": 5,
           "fact_richness": 3,
           "brand_safety": 5
         },
-        "why": "Sangat berdampak bagi calon pembeli rumah subsidi yang perlu mengantisipasi perubahan skema pembiayaan di masa depan."
+        "why": "Membuka kesempatan kepemilikan rumah subsidi bagi kelompok pekerja tertentu melalui lembaga pembiayaan resmi."
       },
       "valid": true,
       "problems": [],
@@ -119,46 +126,50 @@
     },
     {
       "post": {
-        "hook": "Siapa bilang punya usaha sendiri susah dapat pembiayaan rumah? 🏠",
-        "caption": "Siapa bilang punya usaha sendiri susah dapat pembiayaan rumah? 🏠\n\nBSI mencatat realisasi pembiayaan kredit perumahan untuk pelaku UMKM berhasil menembus Rp1,65 triliun.\n\n• 💼 Akses pembiayaan rumah untuk pelaku UMKM kian terbuka\n• 📝 Rapikan pencatatan keuangan usaha dari sekarang\n• 🔍 Pilih skema pembiayaan yang pas untuk usahamu\n\nCatatan: Berita ini bersifat final, cek detail resminya sebelum mengambil keputusan.\n\nSebagai pelaku usaha, mana fokus utama kamu saat ini? 🧐\nA. Tim Rapikan Laporan Keuangan\nB. Tim Cari Properti Impian\nJawab A atau B beserta alasannya!\n\nKalau berguna, simpan postingan ini, bagikan ke sesama pejuang usaha, dan cek simulasi KPR di Rumah123 ya! 💡\n\nSumber: Langit7.id, 05/12/2026",
+        "hook": "Kabar baik buat kamu yang lagi nyari rumah di Sultra! 🏠",
+        "caption": "Kabar baik buat kamu yang lagi nyari rumah di Sultra! 🏠\n\nPolri resmi menyerahkan 378 unit perumahan bagi PNPP dan masyarakat di Sulawesi Tenggara. Langkah penyerahan ini dilakukan guna mendukung Asta Cita Presiden Prabowo sebagai Prioritas Nasional.\n\n📍 Pasokan hunian di wilayah Sultra resmi bertambah\n🔑 Akses rumah siap huni terbuka bagi PNPP dan warga\n🏠 Opsi pilihan tempat tinggal jadi makin beragam\n\nCatatan: Penyerahan 378 unit rumah ini sudah dilakukan secara resmi. Cek detail resminya sebelum mengambil keputusan.\n\nKalau ada kesempatan punya rumah di Sultra, kamu pilih yang mana? 🤔\n\nA. Rumah dekat pusat kota\nB. Rumah di pinggir kota\n\nJawab A atau B beserta alasannya!\n\nKalau berguna, simpan postingan ini atau bagikan ke temanmu, dan simulasi KPR kamu di Rumah123 biar makin siap! 📑\n\nSumber: Tribratanews, 05/12/2026",
         "hashtags": [
           "#Rumah123",
-          "#KPRUMKM",
-          "#PembiayaanRumah",
-          "#InfoKPR",
-          "#PropertiIndonesia"
+          "#InfoProperti",
+          "#RumahSultra",
+          "#PerumahanPolri",
+          "#HunianMasyarakat"
         ],
-        "headline": "Pembiayaan Rumah UMKM Tembus Rp1,65 T",
-        "subheadline": "BSI salurkan pembiayaan kredit perumahan untuk pelaku UMKM sebesar Rp1,65 triliun.",
-        "image_brief": "A cozy modern home office setup with a notebook, pen, laptop, and a miniature house model placed on a clean wooden desk.",
-        "alt_text": "Meja kerja kayu bersih berisi buku catatan usaha, laptop, dan miniatur rumah model modern.",
+        "headline": "378 Rumah Baru Diserahkan di Sultra!",
+        "subheadline": "Polri serahkan 378 unit perumahan untuk PNPP dan masyarakat Sultra.",
+        "image_brief": "A neat modern residential complex with clean row houses and paved roads under a clear blue sky.",
+        "alt_text": "Deretan rumah baru berdesain modern minimalis di area perumahan yang rapi dan bersih.",
         "facts_used": [
-          "Pembiayaan Kredit Perumahan Pelaku UMKM BSI Tembus Rp1,65 Triliun"
+          "Polri serahkan 378 Unit Perumahan bagi PNPP dan Masyarakat di Sultra",
+          "Program mendukung Asta Cita Presiden Prabowo sebagai Prioritas Nasional",
+          "Sebanyak 378 Unit Perumahan diserahkan di Sultra"
         ]
       },
       "story": {
-        "id": "2b3f3e3d84",
-        "title": "Pembiayaan Kredit Perumahan Pelaku UMKM BSI Tembus Rp1,65 Triliun",
-        "source": "Langit7.id",
+        "id": "6f817f2533",
+        "title": "Dukung Asta Cita Presiden Prabowo sebagai Prioritas Nasional, Polri Serahkan 378 Unit Perumahan bagi PNPP dan Masyarakat di Sultra",
+        "source": "Tribratanews",
         "published": "2026-12-05",
-        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQM2tjUjU4UDBNaWFYLTlUYVNSSk1NZkhVZWE0b25PTG9YeXQ3eU10dzFRbjRCVXc0WXUweGdSWmVtdTA2TU9ZTk1WcjEwbmc5LWRGc2NRT01WYjQ2R2ZZaHBGdkwzUnRaenRhNTJxbDA1bHFYMXQ2cDlwZDFHZTUtbXpOWlQwbmxrSXl4cnNoRTAtbnpvaEV6bThNYWttTWZycG9MNEFiOTZOU2_SAbIBQVVfeXFMTUlNQnVpdzZFdy10OTNSUDJ2RUQ0V2p4cDdPWDZuUDAtWHNoRWZjb0NrVlpKa3I1RDRmZks1V2V2NWdqSmFqVmRwU1J4cjNzMzQwQ295YUJSaHdBMlM3MDhrV2dOTzZYb09PNlpfN2dhSEdzaG5LVkcyeGE4Q2VnUUlPUnhrYnJqRVllY180YXVMcktqRFQwZUwycEVyUUlyRDg3MFBZdGZXQml4cjQ4bDVrdw?oc=5",
-        "text": "Pembiayaan Kredit Perumahan Pelaku UMKM BSI Tembus Rp1,65 Triliun"
+        "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOUDVTM3h2SFpjQjNqcFp1T2JzN015c0ZLbWw3dkUtT0txaVFZWW45UnJfQ3Vtb3NKS05abThLZkRsclJ6R0JfODFxU1ZKMjBiZWRheFB5Z2c0XzA3ZTJsTnhuUEdhdGxsejdlRGlPT0NUaXVGQmFBemU2TjM4SWwyRmNFLTNodGVLSTVxV3dyZDRPVkxkVkQ4Vjl4ZXZPTVdaUEdHZlk0VDlFcmtXaW1PbXc3ZjBlR0lwamhfQlhPMWhROVQtaFhkdEpqVmR3Rm9Md2Q0cVVJVDRETkw4Y1RqcWttWGdJWFdMVDZrUVVid3pnN0Rmb2hHN3Byb0NKX0E?oc=5",
+        "text": "Dukung Asta Cita Presiden Prabowo sebagai Prioritas Nasional, Polri Serahkan 378 Unit Perumahan bagi PNPP dan Masyarakat di Sultra"
       },
       "pick": {
-        "id": "2b3f3e3d84",
-        "audience": "Small business owners (UMKM) looking for home financing options",
-        "angle": "Pelaku usaha mikro, kecil, dan menengah memiliki akses pembiayaan perumahan syariah yang terealisasi hingga Rp1,65 triliun.",
+        "id": "6f817f2533",
+        "audience": "Masyarakat umum di Sulawesi Tenggara dan Anggota PNPP",
+        "angle": "Penyerahan 378 unit rumah baru di Sultra menambah pasokan hunian siap huni bagi masyarakat setempat.",
         "status": "final",
         "key_facts": [
-          "Pembiayaan Kredit Perumahan Pelaku UMKM BSI Tembus Rp1,65 Triliun"
+          "Polri serahkan 378 Unit Perumahan bagi PNPP dan Masyarakat di Sultra",
+          "Program mendukung Asta Cita Presiden Prabowo sebagai Prioritas Nasional",
+          "Sebanyak 378 Unit Perumahan diserahkan di Sultra"
         ],
         "scores": {
-          "impact": 4,
+          "impact": 3,
           "freshness": 5,
-          "fact_richness": 4,
-          "brand_safety": 4
+          "fact_richness": 3,
+          "brand_safety": 5
         },
-        "why": "Relevan untuk segmen UMKM yang sering kesulitan mencari opsi pembiayaan KPR yang ramah profil usahanya."
+        "why": "Memberikan kepastian pasokan fisik hunian nyata sebanyak 378 unit di Sulawesi Tenggara."
       },
       "valid": true,
       "problems": [],
